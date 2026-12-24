@@ -57,19 +57,19 @@ flowchart LR
     subgraph Stack["Docker Compose Stack (cacti-net)"]
         P["cacti-poller<br/>Python 3.12 · ThreadPoolExecutor (8)"]
         I[("InfluxDB v2<br/>org: candor · bucket: cacti_metrics")]
-        G["Grafana (:3000)<br/>Auto-Provisioned Flux Datasource & Dashboards"]
+        G["Grafana (127.0.0.1:3005→3000)<br/>Auto-Provisioned Flux Datasource & Dashboards"]
     end
 
-    NOC["NOC Wallboard &<br/>Deep-Dive Browser"]
+    NOC["NOC Wallboard &<br/>Reverse Proxy"]
 
     P -- "1. Session Auth & Discovery" --> A1
     P -- "2. Concurrent CSV Poll" --> A2
     P -- "3. Idempotent Batch Write" --> I
     G -- "4. Flux Queries" --> I
-    NOC -- "HTTP :3000" --> G
+    NOC -- "HTTP :3005" --> G
 ```
 
-All three containers communicate over the internal Docker bridge network **`cacti-net`**. Only Grafana port **`3000`** is exposed to the host.
+All three containers communicate over the internal Docker bridge network **`cacti-net`**. Host ports are bound strictly to loopback — Grafana on **`127.0.0.1:3005`** (container `:3000`, behind a reverse proxy) and InfluxDB on **`127.0.0.1:8086`** (container `:8086`) — so neither service is exposed directly to the public internet.
 
 ---
 
@@ -229,7 +229,7 @@ level=INFO logger=cacti_poller msg="Poll cycle completed" active_ports=... skipp
 
 ### 6. Open Grafana
 
-1. Browse to `http://localhost:3000`.
+1. Browse to `http://localhost:3005` (or through your reverse proxy pointing to `127.0.0.1:3005`).
 2. Sign in with `GRAFANA_USER` / `GRAFANA_PASS` from `.env`.
 3. Open **Dashboards → NOC** and select:
    - **Core Network**
@@ -371,7 +371,7 @@ docker compose down -v && docker compose up -d --build
 
 - **Secrets excluded:** `.env` is strictly ignored via `.gitignore` — never commit credentials or API tokens.
 - **Least-privilege runtime:** `cacti-poller` runs as an unprivileged system user (`poller`) inside `python:3.12-slim`.
-- **Network isolation:** InfluxDB (`8086`) is reachable only inside the internal `cacti-net` bridge network and is not published to the host.
+- **Network isolation:** Both Grafana (`127.0.0.1:3005:3000`) and InfluxDB (`127.0.0.1:8086:8086`) are bound strictly to loopback on the host and are never exposed directly to the public internet; inter-service traffic runs over the internal `cacti-net` bridge network.
 - **Read-only mounts:** `./poller/config.yml` and `./grafana/provisioning` are bind-mounted read-only (`:ro`).
 - **Sign-up disabled:** `GF_USERS_ALLOW_SIGN_UP=false` is enforced on Grafana.
 

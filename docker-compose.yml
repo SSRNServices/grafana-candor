@@ -3,6 +3,8 @@ services:
     image: influxdb:2
     container_name: candor-influxdb
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:8086:8086"
     environment:
       DOCKER_INFLUXDB_INIT_MODE: setup
       DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_USER}
@@ -26,7 +28,7 @@ services:
     container_name: candor-grafana
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3005:3000"
     depends_on:
       influxdb:
         condition: service_healthy
