@@ -33,6 +33,8 @@ services:
       influxdb:
         condition: service_healthy
     environment:
+      GF_SERVER_DOMAIN: grafana.ssrnservices.in
+      GF_SERVER_ROOT_URL: https://grafana.ssrnservices.in
       GF_SECURITY_ADMIN_USER: ${GRAFANA_USER}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASS}
       GF_USERS_ALLOW_SIGN_UP: "false"
