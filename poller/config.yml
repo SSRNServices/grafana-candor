@@ -1,0 +1,67 @@
+# Cacti auto-discovery filters, core switch targets, and optional manual overrides.
+# Changes to this file are picked up automatically on the next poll cycle
+# without rebuilding the poller image (hot-reload).
+#
+# unit_multiplier:
+#   Use 1 when Cacti Vertical Label is already 'bits per second' (verified on all
+#   6 core switches below). Use 8 only if a device/graph exports bytes/sec.
+
+# Global filtering defaults (any key may be overridden per device under `devices:`).
+discovery_filters:
+  # Regex patterns matched against both the raw Cacti graph title and cleaned port_name.
+  exclude_title_patterns:
+    - "(?i)\\bfree\\b"
+    - "(?i)\\bunused\\b"
+    - "(?i)\\bshutdown\\b"
+    - "(?i)query_ifAlias"
+  # Skip polling/writing ports whose peak inbound and outbound are below min_active_bps.
+  skip_idle_ports: true
+  # Minimum peak traffic (bits/sec) required to be considered active (1000 = 1 Kbps).
+  min_active_bps: 1000
+  # Re-check skipped idle ports every N seconds in case a port is brought up later (1800 = 30m).
+  idle_recheck_seconds: 1800
+
+devices:
+  - name: "GK-H8-PEERING-SW"
+    ip: "103.157.4.70"
+    site: "GK-H8"
+    unit_multiplier: 1
+    enabled: true
+
+  - name: "GK-INTERNET-SW"
+    ip: "103.157.4.1"
+    site: "GK"
+    unit_multiplier: 1
+    enabled: true
+
+  - name: "GK-MIX-PEERING"
+    ip: "10.1.2.122"
+    site: "GK"
+    unit_multiplier: 1
+    enabled: true
+
+  - name: "SIFY-MIX-SW"
+    ip: "10.1.4.22"
+    site: "SIFY"
+    unit_multiplier: 1
+    enabled: true
+
+  - name: "MPLS-SIFY-POP"
+    ip: "10.0.10.12"
+    site: "SIFY-POP"
+    unit_multiplier: 1
+    enabled: true
+
+  - name: "MPLS-VSB-"
+    ip: "10.0.10.254"
+    site: "VSB"
+    unit_multiplier: 1
+    enabled: true
+
+# Optional manual graph overrides (kept for backward compatibility with single-link views).
+graphs:
+  - local_graph_id: 7552
+    name: "40G-BGP-BIHAR - Uplink"
+    site: "BIHAR"
+    unit_multiplier: 1
+    rra_id: 0
