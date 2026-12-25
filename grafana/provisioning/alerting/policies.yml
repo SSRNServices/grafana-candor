@@ -1,0 +1,20 @@
+apiVersion: 1
+
+policies:
+  - orgId: 1
+    receiver: Candor n8n Slack Bridge
+    group_by:
+      - grafana_folder
+      - alertname
+    routes:
+      - receiver: Candor n8n Slack Bridge
+        object_matchers:
+          - - team
+            - "="
+            - noc
+        group_by:
+          - link
+          - severity
+        group_wait: 5s
+        group_interval: 1m
+        repeat_interval: 15m

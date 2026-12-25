@@ -1,0 +1,12 @@
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: Candor n8n Slack Bridge
+    receivers:
+      - uid: candor-n8n-webhook
+        type: webhook
+        disableResolveMessage: false
+        settings:
+          url: ${N8N_ALERT_WEBHOOK_URL}
+          httpMethod: POST

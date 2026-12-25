@@ -1,0 +1,1591 @@
+apiVersion: 1
+groups:
+- orgId: 1
+  name: Core Network Thresholds
+  folder: NOC
+  interval: 10s
+  rules:
+  - uid: cn-ill-tata-major
+    title: ILL-TATA Major (> 12 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"ILL-TATA\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B > 12000000000 && $B < 15000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: ILL-TATA inbound traffic exceeded 12 Gb/s warning threshold (capacity 15 Gb/s)
+      description: 1-minute mean inbound traffic on ILL-TATA crossed 12 Gb/s (capacity 15 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '11'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=11
+    labels:
+      team: noc
+      link: ILL-TATA
+      severity: major
+      threshold_gbps: '12'
+      capacity_gbps: '15'
+      panel_id: '11'
+  - uid: cn-ill-tata-critical
+    title: ILL-TATA Critical (>= 15 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"ILL-TATA\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B >= 15000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: ILL-TATA inbound traffic reached critical capacity threshold (15 Gb/s)
+      description: 1-minute mean inbound traffic on ILL-TATA crossed 15 Gb/s (capacity 15 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '11'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=11
+    labels:
+      team: noc
+      link: ILL-TATA
+      severity: critical
+      threshold_gbps: '15'
+      capacity_gbps: '15'
+      panel_id: '11'
+  - uid: cn-de-cix-major
+    title: DE-CIX Major (> 8 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"DE-CIX\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B > 8000000000 && $B < 10000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: DE-CIX inbound traffic exceeded 8 Gb/s warning threshold (capacity 10 Gb/s)
+      description: 1-minute mean inbound traffic on DE-CIX crossed 8 Gb/s (capacity 10 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '12'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=12
+    labels:
+      team: noc
+      link: DE-CIX
+      severity: major
+      threshold_gbps: '8'
+      capacity_gbps: '10'
+      panel_id: '12'
+  - uid: cn-de-cix-critical
+    title: DE-CIX Critical (>= 10 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"DE-CIX\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B >= 10000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: DE-CIX inbound traffic reached critical capacity threshold (10 Gb/s)
+      description: 1-minute mean inbound traffic on DE-CIX crossed 10 Gb/s (capacity 10 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '12'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=12
+    labels:
+      team: noc
+      link: DE-CIX
+      severity: critical
+      threshold_gbps: '10'
+      capacity_gbps: '10'
+      panel_id: '12'
+  - uid: cn-extreem-peer-major
+    title: Extreem Peering Major (> 16 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Extreem Peering\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B > 16000000000 && $B < 20000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Extreem Peering inbound traffic exceeded 16 Gb/s warning threshold (capacity 20 Gb/s)
+      description: 1-minute mean inbound traffic on Extreem Peering crossed 16 Gb/s (capacity 20 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '13'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=13
+    labels:
+      team: noc
+      link: Extreem Peering
+      severity: major
+      threshold_gbps: '16'
+      capacity_gbps: '20'
+      panel_id: '13'
+  - uid: cn-extreem-peer-critical
+    title: Extreem Peering Critical (>= 20 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Extreem Peering\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B >= 20000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Extreem Peering inbound traffic reached critical capacity threshold (20 Gb/s)
+      description: 1-minute mean inbound traffic on Extreem Peering crossed 20 Gb/s (capacity 20 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '13'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=13
+    labels:
+      team: noc
+      link: Extreem Peering
+      severity: critical
+      threshold_gbps: '20'
+      capacity_gbps: '20'
+      panel_id: '13'
+  - uid: cn-google-cdn-major
+    title: Google CDN Major (> 24 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Google CDN\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B > 24000000000 && $B < 30000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Google CDN inbound traffic exceeded 24 Gb/s warning threshold (capacity 30 Gb/s)
+      description: 1-minute mean inbound traffic on Google CDN crossed 24 Gb/s (capacity 30 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '15'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=15
+    labels:
+      team: noc
+      link: Google CDN
+      severity: major
+      threshold_gbps: '24'
+      capacity_gbps: '30'
+      panel_id: '15'
+  - uid: cn-google-cdn-critical
+    title: Google CDN Critical (>= 30 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Google CDN\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B >= 30000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Google CDN inbound traffic reached critical capacity threshold (30 Gb/s)
+      description: 1-minute mean inbound traffic on Google CDN crossed 30 Gb/s (capacity 30 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '15'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=15
+    labels:
+      team: noc
+      link: Google CDN
+      severity: critical
+      threshold_gbps: '30'
+      capacity_gbps: '30'
+      panel_id: '15'
+  - uid: cn-google-pni-gk-major
+    title: Google PNI — GK-MIX Major (> 24 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Google PNI — GK-MIX\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B > 24000000000 && $B < 30000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Google PNI — GK-MIX inbound traffic exceeded 24 Gb/s warning threshold (capacity 30 Gb/s)
+      description: 1-minute mean inbound traffic on Google PNI — GK-MIX crossed 24 Gb/s (capacity 30 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '16'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=16
+    labels:
+      team: noc
+      link: Google PNI — GK-MIX
+      severity: major
+      threshold_gbps: '24'
+      capacity_gbps: '30'
+      panel_id: '16'
+  - uid: cn-google-pni-gk-critical
+    title: Google PNI — GK-MIX Critical (>= 30 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Google PNI — GK-MIX\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B >= 30000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Google PNI — GK-MIX inbound traffic reached critical capacity threshold (30 Gb/s)
+      description: 1-minute mean inbound traffic on Google PNI — GK-MIX crossed 30 Gb/s (capacity 30 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '16'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=16
+    labels:
+      team: noc
+      link: Google PNI — GK-MIX
+      severity: critical
+      threshold_gbps: '30'
+      capacity_gbps: '30'
+      panel_id: '16'
+  - uid: cn-google-pni-sify-major
+    title: Google PNI — SIFY-MIX Major (> 24 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Google PNI — SIFY-MIX\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B > 24000000000 && $B < 30000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Google PNI — SIFY-MIX inbound traffic exceeded 24 Gb/s warning threshold (capacity 30 Gb/s)
+      description: 1-minute mean inbound traffic on Google PNI — SIFY-MIX crossed 24 Gb/s (capacity 30 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '17'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=17
+    labels:
+      team: noc
+      link: Google PNI — SIFY-MIX
+      severity: major
+      threshold_gbps: '24'
+      capacity_gbps: '30'
+      panel_id: '17'
+  - uid: cn-google-pni-sify-critical
+    title: Google PNI — SIFY-MIX Critical (>= 30 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Google PNI — SIFY-MIX\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B >= 30000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Google PNI — SIFY-MIX inbound traffic reached critical capacity threshold (30 Gb/s)
+      description: 1-minute mean inbound traffic on Google PNI — SIFY-MIX crossed 30 Gb/s (capacity 30 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '17'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=17
+    labels:
+      team: noc
+      link: Google PNI — SIFY-MIX
+      severity: critical
+      threshold_gbps: '30'
+      capacity_gbps: '30'
+      panel_id: '17'
+  - uid: cn-netflix-major
+    title: Netflix Major (> 8 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Netflix\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B > 8000000000 && $B < 10000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Netflix inbound traffic exceeded 8 Gb/s warning threshold (capacity 10 Gb/s)
+      description: 1-minute mean inbound traffic on Netflix crossed 8 Gb/s (capacity 10 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '19'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=19
+    labels:
+      team: noc
+      link: Netflix
+      severity: major
+      threshold_gbps: '8'
+      capacity_gbps: '10'
+      panel_id: '19'
+  - uid: cn-netflix-critical
+    title: Netflix Critical (>= 10 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Netflix\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B >= 10000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Netflix inbound traffic reached critical capacity threshold (10 Gb/s)
+      description: 1-minute mean inbound traffic on Netflix crossed 10 Gb/s (capacity 10 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '19'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=19
+    labels:
+      team: noc
+      link: Netflix
+      severity: critical
+      threshold_gbps: '10'
+      capacity_gbps: '10'
+      panel_id: '19'
+  - uid: cn-amazon-major
+    title: Amazon Major (> 8 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Amazon\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B > 8000000000 && $B < 10000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Amazon inbound traffic exceeded 8 Gb/s warning threshold (capacity 10 Gb/s)
+      description: 1-minute mean inbound traffic on Amazon crossed 8 Gb/s (capacity 10 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '20'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=20
+    labels:
+      team: noc
+      link: Amazon
+      severity: major
+      threshold_gbps: '8'
+      capacity_gbps: '10'
+      panel_id: '20'
+  - uid: cn-amazon-critical
+    title: Amazon Critical (>= 10 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Amazon\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B >= 10000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Amazon inbound traffic reached critical capacity threshold (10 Gb/s)
+      description: 1-minute mean inbound traffic on Amazon crossed 10 Gb/s (capacity 10 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '20'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=20
+    labels:
+      team: noc
+      link: Amazon
+      severity: critical
+      threshold_gbps: '10'
+      capacity_gbps: '10'
+      panel_id: '20'
+  - uid: cn-akamai-major
+    title: Akamai Major (> 8 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Akamai\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B > 8000000000 && $B < 10000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Akamai inbound traffic exceeded 8 Gb/s warning threshold (capacity 10 Gb/s)
+      description: 1-minute mean inbound traffic on Akamai crossed 8 Gb/s (capacity 10 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '21'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=21
+    labels:
+      team: noc
+      link: Akamai
+      severity: major
+      threshold_gbps: '8'
+      capacity_gbps: '10'
+      panel_id: '21'
+  - uid: cn-akamai-critical
+    title: Akamai Critical (>= 10 Gb/s)
+    condition: C
+    for: 20s
+    noDataState: OK
+    execErrState: Error
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: influxdb-candor
+      model:
+        query: "from(bucket: \"cacti_metrics\")\n  |> range(start: -1m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field\
+          \ == \"inbound\" and r.link == \"Akamai\")\n  |> group()\n  |> mean()"
+        refId: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - B
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: A
+        intervalMs: 1000
+        maxDataPoints: 43200
+        reducer: last
+        refId: B
+        settings:
+          mode: dropNN
+        type: reduce
+    - refId: C
+      relativeTimeRange:
+        from: 60
+        to: 0
+      datasourceUid: __expr__
+      model:
+        conditions:
+        - evaluator:
+            params: []
+            type: gt
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            params: []
+            type: last
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+        expression: $B >= 10000000000
+        intervalMs: 1000
+        maxDataPoints: 43200
+        refId: C
+        type: math
+    annotations:
+      summary: Akamai inbound traffic reached critical capacity threshold (10 Gb/s)
+      description: 1-minute mean inbound traffic on Akamai crossed 10 Gb/s (capacity 10 Gb/s).
+      __dashboardUid__: candor-core-network
+      __panelId__: '21'
+      dashboard_url: https://grafana.ssrnservices.in/d/candor-core-network/core-network?viewPanel=21
+    labels:
+      team: noc
+      link: Akamai
+      severity: critical
+      threshold_gbps: '10'
+      capacity_gbps: '10'
+      panel_id: '21'
