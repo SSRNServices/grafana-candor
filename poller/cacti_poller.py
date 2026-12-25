@@ -81,6 +81,15 @@ DEFAULT_EXCLUDE_TITLE_PATTERNS = (
     r"(?i)\bshutdown\b",
     r"(?i)query_ifAlias",
 )
+REALTIME_CURRENT_IN_RE = re.compile(
+    r"inbound[^0-9]*current\s*:?\s*([0-9]+(?:\.[0-9]+)?)\s*([kmgt]?)b?p?s?",
+    re.IGNORECASE,
+)
+REALTIME_CURRENT_OUT_RE = re.compile(
+    r"outbound[^0-9]*current\s*:?\s*([0-9]+(?:\.[0-9]+)?)\s*([kmgt]?)b?p?s?",
+    re.IGNORECASE,
+)
+SI_MULTIPLIERS = {"": 1.0, "k": 1_000.0, "m": 1_000_000.0, "g": 1_000_000_000.0, "t": 1_000_000_000_000.0}
 INFLUX_WRITE_BATCH_SIZE = 5000
 
 
@@ -666,7 +675,7 @@ class CactiClient:
         self.session = requests.Session()
         self.session.verify = self.verify_ssl
         self.session.headers.update({"User-Agent": "candor-cacti-poller/2.0"})
-        pool_size = max(20, settings.poll_workers + 12)
+        pool_size = max(25, settings.poll_workers + 17)
         adapter = HTTPAdapter(
             pool_connections=pool_size,
             pool_maxsize=pool_size,
@@ -1002,13 +1011,81 @@ class CactiClient:
 
         raise SessionExpiredError(f"Failed to fetch CSV for graph_id={target.local_graph_id}")
 
-    def fetch_realtime_graph_csv(self, target: GraphTarget, graph_start: int, graph_end: int) -> str:
-        """Attempt Cacti Realtime plugin ajaxrt/export, falling back cleanly to graph_xport.php."""
+    @staticmethod
+    def _parse_realtime_bps_point(text: str, target: GraphTarget) -> Point | None:
+        """Parse live bps readings from JSON or Cacti Realtime 'Current:' text (no double *8)."""
+        stripped = (text or "").strip()
+        if not stripped:
+            return None
+
+        in_bps: float | None = None
+        out_bps: float | None = None
+
+        if stripped.startswith("{"):
+            try:
+                import json
+
+                payload = json.loads(stripped)
+                if isinstance(payload, dict):
+                    raw_in = payload.get("inbound", payload.get("in_bps", payload.get("traffic_in")))
+                    raw_out = payload.get("outbound", payload.get("out_bps", payload.get("traffic_out")))
+                    if raw_in is not None:
+                        in_bps = float(raw_in)
+                    if raw_out is not None:
+                        out_bps = float(raw_out)
+            except (ValueError, TypeError):
+                pass
+
+        if in_bps is None and out_bps is None:
+            m_in = REALTIME_CURRENT_IN_RE.search(stripped)
+            m_out = REALTIME_CURRENT_OUT_RE.search(stripped)
+            if m_in:
+                in_bps = float(m_in.group(1)) * SI_MULTIPLIERS.get(m_in.group(2).lower(), 1.0)
+            if m_out:
+                out_bps = float(m_out.group(1)) * SI_MULTIPLIERS.get(m_out.group(2).lower(), 1.0)
+
+        if in_bps is None and out_bps is None:
+            return None
+
+        point = (
+            Point("cacti_graph")
+            .tag("graph_id", str(target.local_graph_id))
+            .tag("graph_name", target.name)
+            .tag("site", target.site)
+            .time(datetime.now(tz=timezone.utc), WritePrecision.S)
+        )
+        if target.device:
+            point = point.tag("device", target.device)
+        if target.device_ip:
+            point = point.tag("device_ip", target.device_ip)
+        if target.port_name:
+            point = point.tag("port_name", target.port_name)
+        if in_bps is not None:
+            point = point.field("inbound", in_bps)
+        if out_bps is not None:
+            point = point.field("outbound", out_bps)
+        return point
+
+    def fetch_realtime_points(
+        self,
+        target: GraphTarget,
+        graph_start: int,
+        graph_end: int,
+        default_tz: ZoneInfo,
+    ) -> tuple[list[Point], str]:
+        """Try Cacti 5s Realtime plugin endpoints, falling back cleanly to graph_xport.php.
+
+        Returns (points, mode) where mode is 'cacti_realtime_5s' or 'graph_xport_fallback'.
+        """
         self.ensure_authenticated()
         rt_candidates = (
             (
                 f"{self.base_url}/plugins/realtime/graph_popup_rt.php",
-                {"action": "ajaxrt", "local_graph_id": target.local_graph_id},
+                {"action": "ajaxrt", "local_graph_id": target.local_graph_id, "ds_step": 5, "count": 6, "sync": "on"},
+            ),
+            (
+                f"{self.base_url}/plugins/realtime/graph_ajax_rt.php",
+                {"action": "countdown", "graph_start": -30, "local_graph_id": target.local_graph_id, "ds_step": 5, "count": 6, "sync": "on"},
             ),
             (
                 f"{self.base_url}/plugins/realtime/poller_rt.php",
@@ -1018,13 +1095,27 @@ class CactiClient:
         for url, params in rt_candidates:
             try:
                 resp = self.session.get(url, params=params, timeout=self.timeout, allow_redirects=True)
-                if resp.status_code == 200 and not self._looks_like_login_or_html(resp):
-                    text = resp.content.decode("utf-8-sig", errors="replace")
-                    if "date" in text[:1024].lower() and "," in text:
-                        return text
+                if resp.status_code != 200:
+                    continue
+                content_type = resp.headers.get("Content-Type", "").lower()
+                if "image/" in content_type:
+                    continue
+                text = resp.content.decode("utf-8-sig", errors="replace")
+                if not self._looks_like_login_or_html(resp) and "date" in text[:1024].lower() and "," in text:
+                    cutoff = datetime.fromtimestamp(graph_end, tz=timezone.utc) - timedelta(seconds=1800)
+                    _meta, pts, _peak = parse_cacti_csv(text, target, default_tz, min_timestamp=cutoff)
+                    if pts:
+                        return pts, "cacti_realtime_5s"
+                rt_point = self._parse_realtime_bps_point(text, target)
+                if rt_point is not None:
+                    return [rt_point], "cacti_realtime_5s"
             except requests.RequestException:
                 continue
-        return self.fetch_graph_csv(target, graph_start, graph_end)
+
+        csv_text = self.fetch_graph_csv(target, graph_start, graph_end)
+        cutoff = datetime.fromtimestamp(graph_end, tz=timezone.utc) - timedelta(seconds=1800)
+        _meta, pts, _peak = parse_cacti_csv(csv_text, target, default_tz, min_timestamp=cutoff)
+        return pts, "graph_xport_fallback"
 
 
 def write_points_with_retry(
@@ -1061,11 +1152,18 @@ def write_points_with_retry(
             raise RuntimeError(f"InfluxDB write failed after {max_attempts} attempts: {last_exc}") from last_exc
 
 
-def merge_targets(discovered: list[GraphTarget], manual: list[GraphTarget]) -> list[GraphTarget]:
-    """Merge auto-discovered and manual targets, letting manual entries override matching graph_ids."""
+def merge_targets(
+    discovered: list[GraphTarget],
+    manual: list[GraphTarget],
+    priority: list[GraphTarget] | None = None,
+) -> list[GraphTarget]:
+    """Merge targets deduplicated by local_graph_id (priority > manual > discovered)."""
     merged: dict[int, GraphTarget] = {t.local_graph_id: t for t in discovered}
     for t in manual:
         merged[t.local_graph_id] = t
+    if priority:
+        for t in priority:
+            merged[t.local_graph_id] = t
     return list(merged.values())
 
 
@@ -1174,14 +1272,8 @@ def main() -> int:
         )
         return target, points, peak_bps
 
-    def _poll_rt_one(target: GraphTarget, graph_start: int, graph_end: int) -> list[Point]:
-        csv_text = cacti.fetch_realtime_graph_csv(target, graph_start, graph_end)
-        # Keep recent 30m window so latest non-NaN RRD bucket is never dropped between Cacti flushes
-        cutoff = datetime.fromtimestamp(graph_end, tz=timezone.utc) - timedelta(seconds=1800)
-        _meta, pts, _peak = parse_cacti_csv(
-            csv_text, target, settings.cacti_timezone, min_timestamp=cutoff
-        )
-        return pts
+    def _poll_rt_one(target: GraphTarget, graph_start: int, graph_end: int) -> tuple[list[Point], str]:
+        return cacti.fetch_realtime_points(target, graph_start, graph_end, settings.cacti_timezone)
 
     def _realtime_loop() -> None:
         """Fixed-rate 5s fast-poller for priority Core Network links (runs independently of 404-port sweep)."""
@@ -1189,6 +1281,7 @@ def main() -> int:
         cycles = 0
         points_acc = 0
         errors_acc = 0
+        last_mode: str | None = None
         last_summary_at = time.monotonic()
 
         while not stop_event.is_set():
@@ -1201,6 +1294,7 @@ def main() -> int:
                 graph_end = int(time.time())
                 graph_start = graph_end - 120
                 rt_points: list[Point] = []
+                modes_seen: set[str] = set()
                 workers = max(1, min(len(snapshot), 9))
                 with ThreadPoolExecutor(max_workers=workers) as rt_exec:
                     futures = {rt_exec.submit(_poll_rt_one, t, graph_start, graph_end): t for t in snapshot}
@@ -1209,7 +1303,9 @@ def main() -> int:
                             break
                         target = futures[fut]
                         try:
-                            rt_points.extend(fut.result())
+                            pts, mode = fut.result()
+                            rt_points.extend(pts)
+                            modes_seen.add(mode)
                         except Exception as exc:
                             errors_acc += 1
                             if target.local_graph_id not in rt_warned_fallback:
@@ -1218,6 +1314,18 @@ def main() -> int:
                                     "Priority realtime poll error; retrying on next tick",
                                     extra={"fields": {"graph_id": target.local_graph_id, "error": str(exc)}},
                                 )
+
+                effective_mode = (
+                    "cacti_realtime_5s"
+                    if "cacti_realtime_5s" in modes_seen and "graph_xport_fallback" not in modes_seen
+                    else ("mixed" if len(modes_seen) > 1 else (next(iter(modes_seen)) if modes_seen else "unknown"))
+                )
+                if effective_mode != last_mode and effective_mode != "unknown":
+                    last_mode = effective_mode
+                    logger.info(
+                        "Priority realtime loop mode",
+                        extra={"fields": {"mode": effective_mode, "graphs": len(snapshot), "interval_s": interval_s}},
+                    )
 
                 if rt_points and not stop_event.is_set():
                     try:
@@ -1244,6 +1352,7 @@ def main() -> int:
                         "Priority realtime loop heartbeat",
                         extra={
                             "fields": {
+                                "mode": last_mode or effective_mode,
                                 "graphs": len(snapshot),
                                 "interval_s": interval_s,
                                 "cycles": cycles,
@@ -1343,7 +1452,7 @@ def main() -> int:
                 except Exception as exc:
                     logger.error("Auto-discovery failed; retaining cached ports", extra={"fields": {"error": str(exc)}})
 
-            targets = merge_targets(discovered_graphs, manual_graphs)
+            targets = merge_targets(discovered_graphs, manual_graphs, priority_graphs)
             # Combine explicit priority_realtime_graphs with any discovered/manual realtime targets
             rt_map: dict[int, GraphTarget] = {t.local_graph_id: t for t in priority_graphs}
             for t in targets:
