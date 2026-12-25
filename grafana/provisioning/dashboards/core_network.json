@@ -60,7 +60,7 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 8,
+        "w": 5,
         "x": 0,
         "y": 0
       },
@@ -92,6 +92,118 @@
         }
       ],
       "title": "ILL-TATA",
+      "type": "stat",
+      "interval": "5s"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-candor"
+      },
+      "description": "ILL-TATA severity status \u2014 \u2713 NORMAL (< 12 Gb/s), \u26a0 MAJOR (12\u2013<15 Gb/s), \u26a0 CRITICAL (\u2265 15 Gb/s)",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "displayName": "Status",
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 15000000000,
+                "to": null,
+                "result": {
+                  "color": "semi-dark-red",
+                  "index": 0,
+                  "text": "\u26a0 CRITICAL"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 12000000000,
+                "to": 14999999999.9999,
+                "result": {
+                  "color": "semi-dark-yellow",
+                  "index": 1,
+                  "text": "\u26a0 MAJOR"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": null,
+                "to": 11999999999.9999,
+                "result": {
+                  "color": "green",
+                  "index": 2,
+                  "text": "\u2713 NORMAL"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 12000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 15000000000
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 5,
+        "y": 0
+      },
+      "id": 101,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "valueSize": 18
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"ILL-TATA\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "refId": "A"
+        }
+      ],
+      "title": "Status",
       "type": "stat",
       "interval": "5s"
     },
@@ -132,7 +244,7 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 8,
+        "w": 5,
         "x": 8,
         "y": 0
       },
@@ -164,6 +276,118 @@
         }
       ],
       "title": "DE-CIX",
+      "type": "stat",
+      "interval": "5s"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-candor"
+      },
+      "description": "DE-CIX severity status \u2014 \u2713 NORMAL (< 8 Gb/s), \u26a0 MAJOR (8\u2013<10 Gb/s), \u26a0 CRITICAL (\u2265 10 Gb/s)",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "displayName": "Status",
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 10000000000,
+                "to": null,
+                "result": {
+                  "color": "semi-dark-red",
+                  "index": 0,
+                  "text": "\u26a0 CRITICAL"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 8000000000,
+                "to": 9999999999.9999,
+                "result": {
+                  "color": "semi-dark-yellow",
+                  "index": 1,
+                  "text": "\u26a0 MAJOR"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": null,
+                "to": 7999999999.9999,
+                "result": {
+                  "color": "green",
+                  "index": 2,
+                  "text": "\u2713 NORMAL"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 8000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 10000000000
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 13,
+        "y": 0
+      },
+      "id": 102,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "valueSize": 18
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"DE-CIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "refId": "A"
+        }
+      ],
+      "title": "Status",
       "type": "stat",
       "interval": "5s"
     },
@@ -204,7 +428,7 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 8,
+        "w": 5,
         "x": 16,
         "y": 0
       },
@@ -236,6 +460,118 @@
         }
       ],
       "title": "Extreem Peering",
+      "type": "stat",
+      "interval": "5s"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-candor"
+      },
+      "description": "Extreem Peering severity status \u2014 \u2713 NORMAL (< 16 Gb/s), \u26a0 MAJOR (16\u2013<20 Gb/s), \u26a0 CRITICAL (\u2265 20 Gb/s)",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "displayName": "Status",
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 20000000000,
+                "to": null,
+                "result": {
+                  "color": "semi-dark-red",
+                  "index": 0,
+                  "text": "\u26a0 CRITICAL"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 16000000000,
+                "to": 19999999999.9999,
+                "result": {
+                  "color": "semi-dark-yellow",
+                  "index": 1,
+                  "text": "\u26a0 MAJOR"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": null,
+                "to": 15999999999.9999,
+                "result": {
+                  "color": "green",
+                  "index": 2,
+                  "text": "\u2713 NORMAL"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 16000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 20000000000
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 21,
+        "y": 0
+      },
+      "id": 103,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "valueSize": 18
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Extreem Peering\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "refId": "A"
+        }
+      ],
+      "title": "Status",
       "type": "stat",
       "interval": "5s"
     },
@@ -276,7 +612,7 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 8,
+        "w": 5,
         "x": 0,
         "y": 3
       },
@@ -308,6 +644,118 @@
         }
       ],
       "title": "Google CDN",
+      "type": "stat",
+      "interval": "5s"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-candor"
+      },
+      "description": "Google CDN severity status \u2014 \u2713 NORMAL (< 24 Gb/s), \u26a0 MAJOR (24\u2013<30 Gb/s), \u26a0 CRITICAL (\u2265 30 Gb/s)",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "displayName": "Status",
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 30000000000,
+                "to": null,
+                "result": {
+                  "color": "semi-dark-red",
+                  "index": 0,
+                  "text": "\u26a0 CRITICAL"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 24000000000,
+                "to": 29999999999.9999,
+                "result": {
+                  "color": "semi-dark-yellow",
+                  "index": 1,
+                  "text": "\u26a0 MAJOR"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": null,
+                "to": 23999999999.9999,
+                "result": {
+                  "color": "green",
+                  "index": 2,
+                  "text": "\u2713 NORMAL"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 24000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 30000000000
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 5,
+        "y": 3
+      },
+      "id": 104,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "valueSize": 18
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google CDN\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "refId": "A"
+        }
+      ],
+      "title": "Status",
       "type": "stat",
       "interval": "5s"
     },
@@ -348,7 +796,7 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 8,
+        "w": 5,
         "x": 8,
         "y": 3
       },
@@ -380,6 +828,118 @@
         }
       ],
       "title": "Google PNI \u2014 GK-MIX",
+      "type": "stat",
+      "interval": "5s"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-candor"
+      },
+      "description": "Google PNI \u2014 GK-MIX severity status \u2014 \u2713 NORMAL (< 24 Gb/s), \u26a0 MAJOR (24\u2013<30 Gb/s), \u26a0 CRITICAL (\u2265 30 Gb/s)",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "displayName": "Status",
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 30000000000,
+                "to": null,
+                "result": {
+                  "color": "semi-dark-red",
+                  "index": 0,
+                  "text": "\u26a0 CRITICAL"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 24000000000,
+                "to": 29999999999.9999,
+                "result": {
+                  "color": "semi-dark-yellow",
+                  "index": 1,
+                  "text": "\u26a0 MAJOR"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": null,
+                "to": 23999999999.9999,
+                "result": {
+                  "color": "green",
+                  "index": 2,
+                  "text": "\u2713 NORMAL"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 24000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 30000000000
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 13,
+        "y": 3
+      },
+      "id": 105,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "valueSize": 18
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google PNI \u2014 GK-MIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "refId": "A"
+        }
+      ],
+      "title": "Status",
       "type": "stat",
       "interval": "5s"
     },
@@ -420,7 +980,7 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 8,
+        "w": 5,
         "x": 16,
         "y": 3
       },
@@ -452,6 +1012,118 @@
         }
       ],
       "title": "Google PNI \u2014 SIFY-MIX",
+      "type": "stat",
+      "interval": "5s"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-candor"
+      },
+      "description": "Google PNI \u2014 SIFY-MIX severity status \u2014 \u2713 NORMAL (< 24 Gb/s), \u26a0 MAJOR (24\u2013<30 Gb/s), \u26a0 CRITICAL (\u2265 30 Gb/s)",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "displayName": "Status",
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 30000000000,
+                "to": null,
+                "result": {
+                  "color": "semi-dark-red",
+                  "index": 0,
+                  "text": "\u26a0 CRITICAL"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 24000000000,
+                "to": 29999999999.9999,
+                "result": {
+                  "color": "semi-dark-yellow",
+                  "index": 1,
+                  "text": "\u26a0 MAJOR"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": null,
+                "to": 23999999999.9999,
+                "result": {
+                  "color": "green",
+                  "index": 2,
+                  "text": "\u2713 NORMAL"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 24000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 30000000000
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 21,
+        "y": 3
+      },
+      "id": 106,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "valueSize": 18
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google PNI \u2014 SIFY-MIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "refId": "A"
+        }
+      ],
+      "title": "Status",
       "type": "stat",
       "interval": "5s"
     },
@@ -492,7 +1164,7 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 8,
+        "w": 5,
         "x": 0,
         "y": 6
       },
@@ -524,6 +1196,118 @@
         }
       ],
       "title": "Netflix",
+      "type": "stat",
+      "interval": "5s"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-candor"
+      },
+      "description": "Netflix severity status \u2014 \u2713 NORMAL (< 8 Gb/s), \u26a0 MAJOR (8\u2013<10 Gb/s), \u26a0 CRITICAL (\u2265 10 Gb/s)",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "displayName": "Status",
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 10000000000,
+                "to": null,
+                "result": {
+                  "color": "semi-dark-red",
+                  "index": 0,
+                  "text": "\u26a0 CRITICAL"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 8000000000,
+                "to": 9999999999.9999,
+                "result": {
+                  "color": "semi-dark-yellow",
+                  "index": 1,
+                  "text": "\u26a0 MAJOR"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": null,
+                "to": 7999999999.9999,
+                "result": {
+                  "color": "green",
+                  "index": 2,
+                  "text": "\u2713 NORMAL"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 8000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 10000000000
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 5,
+        "y": 6
+      },
+      "id": 107,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "valueSize": 18
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Netflix\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "refId": "A"
+        }
+      ],
+      "title": "Status",
       "type": "stat",
       "interval": "5s"
     },
@@ -564,7 +1348,7 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 8,
+        "w": 5,
         "x": 8,
         "y": 6
       },
@@ -596,6 +1380,118 @@
         }
       ],
       "title": "Amazon",
+      "type": "stat",
+      "interval": "5s"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-candor"
+      },
+      "description": "Amazon severity status \u2014 \u2713 NORMAL (< 8 Gb/s), \u26a0 MAJOR (8\u2013<10 Gb/s), \u26a0 CRITICAL (\u2265 10 Gb/s)",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "displayName": "Status",
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 10000000000,
+                "to": null,
+                "result": {
+                  "color": "semi-dark-red",
+                  "index": 0,
+                  "text": "\u26a0 CRITICAL"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 8000000000,
+                "to": 9999999999.9999,
+                "result": {
+                  "color": "semi-dark-yellow",
+                  "index": 1,
+                  "text": "\u26a0 MAJOR"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": null,
+                "to": 7999999999.9999,
+                "result": {
+                  "color": "green",
+                  "index": 2,
+                  "text": "\u2713 NORMAL"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 8000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 10000000000
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 13,
+        "y": 6
+      },
+      "id": 108,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "valueSize": 18
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Amazon\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "refId": "A"
+        }
+      ],
+      "title": "Status",
       "type": "stat",
       "interval": "5s"
     },
@@ -636,7 +1532,7 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 8,
+        "w": 5,
         "x": 16,
         "y": 6
       },
@@ -668,6 +1564,118 @@
         }
       ],
       "title": "Akamai",
+      "type": "stat",
+      "interval": "5s"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-candor"
+      },
+      "description": "Akamai severity status \u2014 \u2713 NORMAL (< 8 Gb/s), \u26a0 MAJOR (8\u2013<10 Gb/s), \u26a0 CRITICAL (\u2265 10 Gb/s)",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "displayName": "Status",
+          "mappings": [
+            {
+              "type": "range",
+              "options": {
+                "from": 10000000000,
+                "to": null,
+                "result": {
+                  "color": "semi-dark-red",
+                  "index": 0,
+                  "text": "\u26a0 CRITICAL"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 8000000000,
+                "to": 9999999999.9999,
+                "result": {
+                  "color": "semi-dark-yellow",
+                  "index": 1,
+                  "text": "\u26a0 MAJOR"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": null,
+                "to": 7999999999.9999,
+                "result": {
+                  "color": "green",
+                  "index": 2,
+                  "text": "\u2713 NORMAL"
+                }
+              }
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 8000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 10000000000
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 3,
+        "x": 21,
+        "y": 6
+      },
+      "id": 109,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "text": {
+          "valueSize": 18
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Akamai\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "refId": "A"
+        }
+      ],
+      "title": "Status",
       "type": "stat",
       "interval": "5s"
     },
@@ -1999,6 +3007,6 @@
   "timezone": "browser",
   "title": "Core Network",
   "uid": "candor-core-network",
-  "version": 10,
+  "version": 11,
   "weekStart": ""
 }
