@@ -15,7 +15,7 @@
       }
     ]
   },
-  "description": "Dedicated NOC dashboard monitoring 12 critical peering, upstream, and CDN links across GK-INTERNET-SW, GK-MIX-PEERING, and GK-H8-PEERING-SW.",
+  "description": "Dedicated NOC dashboard monitoring 9 critical upstream, IX peering, Google, Netflix, Amazon, and Akamai links.",
   "editable": true,
   "fiscalYearStartMonth": 0,
   "graphTooltip": 1,
@@ -53,7 +53,7 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 4,
+        "w": 8,
         "x": 0,
         "y": 0
       },
@@ -92,7 +92,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google-PNI \u2014 GK-MIX-PEERING \u2014 Live Inbound",
+      "description": "DE-CIX \u2014 GK-MIX-PEERING \u2014 Live Inbound",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -117,8 +117,8 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 4,
-        "x": 4,
+        "w": 8,
+        "x": 8,
         "y": 0
       },
       "id": 2,
@@ -144,11 +144,11 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /(?i)google PNI traffic/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Vlanif2505.*Mumbai-DE-CIX/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
-      "title": "Google-PNI",
+      "title": "DE-CIX",
       "type": "stat"
     },
     {
@@ -156,7 +156,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google-CDN \u2014 GK-MIX-PEERING \u2014 Live Inbound",
+      "description": "Extreem Peering \u2014 GK-MIX-PEERING \u2014 Live Inbound",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -181,8 +181,8 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 4,
-        "x": 8,
+        "w": 8,
+        "x": 16,
         "y": 0
       },
       "id": 3,
@@ -208,11 +208,11 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /CONNECTED-TO-CDN-GOOGLE-SWITCH/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /100G PORT-\\s*1 CONNECTED-TO-EXTREEM-PEERING/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
-      "title": "Google-CDN",
+      "title": "Extreem Peering",
       "type": "stat"
     },
     {
@@ -220,7 +220,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "H8-Peering \u2014 GK-MIX-PEERING \u2014 Live Inbound",
+      "description": "Google CDN \u2014 GK-MIX-PEERING \u2014 Live Inbound",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -245,9 +245,9 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 4,
-        "x": 12,
-        "y": 0
+        "w": 8,
+        "x": 0,
+        "y": 3
       },
       "id": 4,
       "options": {
@@ -272,11 +272,11 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /100GE0\\/0\\/4.*TO-GK-H8-PEERING-SW/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /100G PORT-\\s*3 CONNECTED-TO-CDN-GOOGLE-SWITCH/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
-      "title": "H8-Peering",
+      "title": "Google CDN",
       "type": "stat"
     },
     {
@@ -284,7 +284,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Akamai \u2014 GK-H8-PEERING-SW \u2014 Live Inbound",
+      "description": "Google PNI \u2014 GK-MIX-PEERING \u2014 Live Inbound",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -309,9 +309,9 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 4,
-        "x": 16,
-        "y": 0
+        "w": 8,
+        "x": 8,
+        "y": 3
       },
       "id": 5,
       "options": {
@@ -336,11 +336,75 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-H8-PEERING-SW\" and r.port_name =~ /100G PORT-\\s*4 CONNECTED-TO-GK-AKAMAI-SWITCH/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /(?i)100GPORT-2.*google PNI traffic/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
-      "title": "Akamai",
+      "title": "Google PNI \u2014 GK-MIX",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-candor"
+      },
+      "description": "Google PNI \u2014 SIFY-MIX-SW \u2014 Live Inbound",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#22C55E",
+            "mode": "fixed"
+          },
+          "decimals": 2,
+          "displayName": "Inbound",
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#22C55E",
+                "value": null
+              }
+            ]
+          },
+          "unit": "bps"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 8,
+        "x": 16,
+        "y": 3
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"SIFY-MIX-SW\" and r.port_name =~ /100G PORT-\\s*6 GOOGLE PNI.*72\\.14\\.219\\.216/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
+          "refId": "A"
+        }
+      ],
+      "title": "Google PNI \u2014 SIFY-MIX",
       "type": "stat"
     },
     {
@@ -373,73 +437,9 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 4,
-        "x": 20,
-        "y": 0
-      },
-      "id": 6,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*2 CONNECTED-TO-NETFLIX/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Netflix",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Amazon (Port-8) \u2014 GK-MIX-PEERING \u2014 Live Inbound",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
-          },
-          "decimals": 2,
-          "displayName": "Inbound",
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#22C55E",
-                "value": null
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 4,
+        "w": 8,
         "x": 0,
-        "y": 3
+        "y": 6
       },
       "id": 7,
       "options": {
@@ -464,11 +464,11 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*8 CONNECTED-TO-MPLS-SWITCH-2 \\(AMZONE\\)/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Eth-Trunk0.*VLAN-3002-Connected-NETFLIX/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
-      "title": "Amazon (Port-8)",
+      "title": "Netflix",
       "type": "stat"
     },
     {
@@ -476,7 +476,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Amazon (Port-9) \u2014 GK-MIX-PEERING \u2014 Live Inbound",
+      "description": "Amazon \u2014 GK-MIX-PEERING \u2014 Live Inbound",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -501,9 +501,9 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 4,
-        "x": 4,
-        "y": 3
+        "w": 8,
+        "x": 8,
+        "y": 6
       },
       "id": 8,
       "options": {
@@ -528,11 +528,11 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*9 CONNECTED-TO-MPLS-SWITCH-2 \\(AMZONE\\)/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Eth-Trunk4.*AMAZONE/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
-      "title": "Amazon (Port-9)",
+      "title": "Amazon",
       "type": "stat"
     },
     {
@@ -540,7 +540,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Akamai (Port-10) \u2014 GK-MIX-PEERING \u2014 Live Inbound",
+      "description": "Akamai \u2014 GK-MIX-PEERING \u2014 Live Inbound",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -565,9 +565,9 @@
       },
       "gridPos": {
         "h": 3,
-        "w": 4,
-        "x": 8,
-        "y": 3
+        "w": 8,
+        "x": 16,
+        "y": 6
       },
       "id": 9,
       "options": {
@@ -592,203 +592,11 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*10 CONNECTED-TO-GK-MPLS-2-SWITCH \\(AKAMAI\\)/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Eth-Trunk12.*AKAMAI-FROM-GK-MPLS-SW-2/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
-      "title": "Akamai (Port-10)",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Akamai (Port-11) \u2014 GK-MIX-PEERING \u2014 Live Inbound",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
-          },
-          "decimals": 2,
-          "displayName": "Inbound",
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#22C55E",
-                "value": null
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 4,
-        "x": 12,
-        "y": 3
-      },
-      "id": 10,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*11 CONNECTED-TO-GK-MPLS-2-SWITCH \\(AKAMAI\\)/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Akamai (Port-11)",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Akamai (Port-12) \u2014 GK-MIX-PEERING \u2014 Live Inbound",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
-          },
-          "decimals": 2,
-          "displayName": "Inbound",
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#22C55E",
-                "value": null
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 4,
-        "x": 16,
-        "y": 3
-      },
-      "id": 11,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*12 CONNECTED-TO-GK-MPLS-2-SWITCH \\(AKAMAI\\)/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Akamai (Port-12)",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Akamai (Port-13) \u2014 GK-MIX-PEERING \u2014 Live Inbound",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
-          },
-          "decimals": 2,
-          "displayName": "Inbound",
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "#22C55E",
-                "value": null
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 4,
-        "x": 20,
-        "y": 3
-      },
-      "id": 12,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*13 CONNECTED-TO-GK-MPLS-2-SWITCH \\(AKAMAI\\)/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Akamai (Port-13)",
+      "title": "Akamai",
       "type": "stat"
     },
     {
@@ -797,11 +605,11 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 6
+        "y": 9
       },
-      "id": 13,
+      "id": 10,
       "panels": [],
-      "title": "Upstream & Google Peering",
+      "title": "Upstream & IX Peering",
       "type": "row"
     },
     {
@@ -905,9 +713,9 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 7
+        "y": 10
       },
-      "id": 14,
+      "id": 11,
       "options": {
         "legend": {
           "calcs": [
@@ -941,7 +749,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google-PNI \u2014 GK-MIX-PEERING",
+      "description": "DE-CIX \u2014 GK-MIX-PEERING",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1037,9 +845,9 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 7
+        "y": 10
       },
-      "id": 15,
+      "id": 12,
       "options": {
         "legend": {
           "calcs": [
@@ -1061,11 +869,11 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /(?i)google PNI traffic/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Vlanif2505.*Mumbai-DE-CIX/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
           "refId": "A"
         }
       ],
-      "title": "Google-PNI \u2014 GK-MIX-PEERING",
+      "title": "DE-CIX \u2014 GK-MIX-PEERING",
       "type": "timeseries"
     },
     {
@@ -1073,7 +881,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google-CDN \u2014 GK-MIX-PEERING",
+      "description": "Extreem Peering \u2014 GK-MIX-PEERING",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1169,9 +977,9 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 7
+        "y": 10
       },
-      "id": 16,
+      "id": 13,
       "options": {
         "legend": {
           "calcs": [
@@ -1193,11 +1001,11 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /CONNECTED-TO-CDN-GOOGLE-SWITCH/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /100G PORT-\\s*1 CONNECTED-TO-EXTREEM-PEERING/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
           "refId": "A"
         }
       ],
-      "title": "Google-CDN \u2014 GK-MIX-PEERING",
+      "title": "Extreem Peering \u2014 GK-MIX-PEERING",
       "type": "timeseries"
     },
     {
@@ -1206,11 +1014,11 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 15
+        "y": 18
       },
-      "id": 17,
+      "id": 14,
       "panels": [],
-      "title": "H8-Peering, Akamai 100G, Netflix, Amazon & Akamai MPLS-2",
+      "title": "Google CDN & Google PNI",
       "type": "row"
     },
     {
@@ -1218,7 +1026,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "H8-Peering \u2014 GK-MIX-PEERING",
+      "description": "Google CDN \u2014 GK-MIX-PEERING",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1314,9 +1122,9 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 16
+        "y": 19
       },
-      "id": 18,
+      "id": 15,
       "options": {
         "legend": {
           "calcs": [
@@ -1338,11 +1146,11 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /100GE0\\/0\\/4.*TO-GK-H8-PEERING-SW/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /100G PORT-\\s*3 CONNECTED-TO-CDN-GOOGLE-SWITCH/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
           "refId": "A"
         }
       ],
-      "title": "H8-Peering \u2014 GK-MIX-PEERING",
+      "title": "Google CDN \u2014 GK-MIX-PEERING",
       "type": "timeseries"
     },
     {
@@ -1350,7 +1158,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Akamai \u2014 GK-H8-PEERING-SW",
+      "description": "Google PNI \u2014 GK-MIX-PEERING",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1446,9 +1254,9 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 16
+        "y": 19
       },
-      "id": 19,
+      "id": 16,
       "options": {
         "legend": {
           "calcs": [
@@ -1470,12 +1278,157 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-H8-PEERING-SW\" and r.port_name =~ /100G PORT-\\s*4 CONNECTED-TO-GK-AKAMAI-SWITCH/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /(?i)100GPORT-2.*google PNI traffic/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
           "refId": "A"
         }
       ],
-      "title": "Akamai \u2014 GK-H8-PEERING-SW",
+      "title": "Google PNI \u2014 GK-MIX-PEERING",
       "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-candor"
+      },
+      "description": "Google PNI \u2014 SIFY-MIX-SW",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": true,
+            "axisColorMode": "text",
+            "axisLabel": "Bits / sec (bps)",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 18,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 4,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 2,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "bps"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^inbound\\b/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#22C55E",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Inbound"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^outbound\\b/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#F59E0B",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Outbound"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 19
+      },
+      "id": 17,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"SIFY-MIX-SW\" and r.port_name =~ /100G PORT-\\s*6 GOOGLE PNI.*72\\.14\\.219\\.216/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "refId": "A"
+        }
+      ],
+      "title": "Google PNI \u2014 SIFY-MIX-SW",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 27
+      },
+      "id": 18,
+      "panels": [],
+      "title": "Content & CDN (Netflix, Amazon, Akamai)",
+      "type": "row"
     },
     {
       "datasource": {
@@ -1577,8 +1530,140 @@
       "gridPos": {
         "h": 8,
         "w": 8,
-        "x": 16,
-        "y": 16
+        "x": 0,
+        "y": 28
+      },
+      "id": 19,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Eth-Trunk0.*VLAN-3002-Connected-NETFLIX/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "refId": "A"
+        }
+      ],
+      "title": "Netflix \u2014 GK-MIX-PEERING",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb-candor"
+      },
+      "description": "Amazon \u2014 GK-MIX-PEERING",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": true,
+            "axisColorMode": "text",
+            "axisLabel": "Bits / sec (bps)",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 18,
+            "gradientMode": "opacity",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "insertNulls": false,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 4,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 2,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "bps"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^inbound\\b/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#22C55E",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Inbound"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^outbound\\b/"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#F59E0B",
+                  "mode": "fixed"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Outbound"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 28
       },
       "id": 20,
       "options": {
@@ -1602,11 +1687,11 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*2 CONNECTED-TO-NETFLIX/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Eth-Trunk4.*AMAZONE/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
           "refId": "A"
         }
       ],
-      "title": "Netflix \u2014 GK-MIX-PEERING",
+      "title": "Amazon \u2014 GK-MIX-PEERING",
       "type": "timeseries"
     },
     {
@@ -1614,7 +1699,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Amazon (Port-8) \u2014 GK-MIX-PEERING",
+      "description": "Akamai \u2014 GK-MIX-PEERING",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1709,8 +1794,8 @@
       "gridPos": {
         "h": 8,
         "w": 8,
-        "x": 0,
-        "y": 24
+        "x": 16,
+        "y": 28
       },
       "id": 21,
       "options": {
@@ -1734,684 +1819,11 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*8 CONNECTED-TO-MPLS-SWITCH-2 \\(AMZONE\\)/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Eth-Trunk12.*AKAMAI-FROM-GK-MPLS-SW-2/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
           "refId": "A"
         }
       ],
-      "title": "Amazon (Port-8) \u2014 GK-MIX-PEERING",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Amazon (Port-9) \u2014 GK-MIX-PEERING",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": true,
-            "axisColorMode": "text",
-            "axisLabel": "Bits / sec (bps)",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 18,
-            "gradientMode": "opacity",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
-            "pointSize": 4,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "decimals": 2,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
-                }
-              },
-              {
-                "id": "displayName",
-                "value": "Inbound"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#F59E0B",
-                  "mode": "fixed"
-                }
-              },
-              {
-                "id": "displayName",
-                "value": "Outbound"
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 8,
-        "y": 24
-      },
-      "id": 22,
-      "options": {
-        "legend": {
-          "calcs": [
-            "lastNotNull",
-            "max"
-          ],
-          "displayMode": "table",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*9 CONNECTED-TO-MPLS-SWITCH-2 \\(AMZONE\\)/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Amazon (Port-9) \u2014 GK-MIX-PEERING",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Akamai (Port-10) \u2014 GK-MIX-PEERING",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": true,
-            "axisColorMode": "text",
-            "axisLabel": "Bits / sec (bps)",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 18,
-            "gradientMode": "opacity",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
-            "pointSize": 4,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "decimals": 2,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
-                }
-              },
-              {
-                "id": "displayName",
-                "value": "Inbound"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#F59E0B",
-                  "mode": "fixed"
-                }
-              },
-              {
-                "id": "displayName",
-                "value": "Outbound"
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 16,
-        "y": 24
-      },
-      "id": 23,
-      "options": {
-        "legend": {
-          "calcs": [
-            "lastNotNull",
-            "max"
-          ],
-          "displayMode": "table",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*10 CONNECTED-TO-GK-MPLS-2-SWITCH \\(AKAMAI\\)/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Akamai (Port-10) \u2014 GK-MIX-PEERING",
-      "type": "timeseries"
-    },
-    {
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 32
-      },
-      "id": 24,
-      "panels": [],
-      "title": "Akamai MPLS-2 Distribution",
-      "type": "row"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Akamai (Port-11) \u2014 GK-MIX-PEERING",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": true,
-            "axisColorMode": "text",
-            "axisLabel": "Bits / sec (bps)",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 18,
-            "gradientMode": "opacity",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
-            "pointSize": 4,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "decimals": 2,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
-                }
-              },
-              {
-                "id": "displayName",
-                "value": "Inbound"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#F59E0B",
-                  "mode": "fixed"
-                }
-              },
-              {
-                "id": "displayName",
-                "value": "Outbound"
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 0,
-        "y": 33
-      },
-      "id": 25,
-      "options": {
-        "legend": {
-          "calcs": [
-            "lastNotNull",
-            "max"
-          ],
-          "displayMode": "table",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*11 CONNECTED-TO-GK-MPLS-2-SWITCH \\(AKAMAI\\)/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Akamai (Port-11) \u2014 GK-MIX-PEERING",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Akamai (Port-12) \u2014 GK-MIX-PEERING",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": true,
-            "axisColorMode": "text",
-            "axisLabel": "Bits / sec (bps)",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 18,
-            "gradientMode": "opacity",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
-            "pointSize": 4,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "decimals": 2,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
-                }
-              },
-              {
-                "id": "displayName",
-                "value": "Inbound"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#F59E0B",
-                  "mode": "fixed"
-                }
-              },
-              {
-                "id": "displayName",
-                "value": "Outbound"
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 8,
-        "y": 33
-      },
-      "id": 26,
-      "options": {
-        "legend": {
-          "calcs": [
-            "lastNotNull",
-            "max"
-          ],
-          "displayMode": "table",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*12 CONNECTED-TO-GK-MPLS-2-SWITCH \\(AKAMAI\\)/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Akamai (Port-12) \u2014 GK-MIX-PEERING",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Akamai (Port-13) \u2014 GK-MIX-PEERING",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": true,
-            "axisColorMode": "text",
-            "axisLabel": "Bits / sec (bps)",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 18,
-            "gradientMode": "opacity",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "smooth",
-            "lineWidth": 2,
-            "pointSize": 4,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          },
-          "decimals": 2,
-          "mappings": [],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          },
-          "unit": "bps"
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
-                }
-              },
-              {
-                "id": "displayName",
-                "value": "Inbound"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#F59E0B",
-                  "mode": "fixed"
-                }
-              },
-              {
-                "id": "displayName",
-                "value": "Outbound"
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 16,
-        "y": 33
-      },
-      "id": 27,
-      "options": {
-        "legend": {
-          "calcs": [
-            "lastNotNull",
-            "max"
-          ],
-          "displayMode": "table",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /PORT-\\s*13 CONNECTED-TO-GK-MPLS-2-SWITCH \\(AKAMAI\\)/)\n  |> filter(fn: (r) => r._field == \"inbound\" or r._field == \"outbound\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Akamai (Port-13) \u2014 GK-MIX-PEERING",
+      "title": "Akamai \u2014 GK-MIX-PEERING",
       "type": "timeseries"
     }
   ],
@@ -2443,6 +1855,6 @@
   "timezone": "browser",
   "title": "Core Network",
   "uid": "candor-core-network",
-  "version": 2,
+  "version": 3,
   "weekStart": ""
 }
