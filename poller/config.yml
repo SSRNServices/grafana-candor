@@ -21,6 +21,13 @@ discovery_filters:
   # Re-check skipped idle ports every N seconds in case a port is brought up later (1800 = 30m).
   idle_recheck_seconds: 1800
 
+# Optional: Priority graph IDs to fast-poll at REALTIME_POLL_INTERVAL_SECONDS (default 5s).
+# Uses Cacti's Realtime plugin endpoint when available and falls back cleanly to graph_xport.php.
+# You can also set `realtime: true` on any device entry below.
+realtime_graph_ids: []
+  # - 23422  # ILL-TATA (GK-INTERNET-SW)
+  # - 33421  # Google-CDN (GK-MIX-PEERING)
+
 devices:
   - name: "GK-H8-PEERING-SW"
     ip: "103.157.4.70"
