@@ -666,9 +666,10 @@ class CactiClient:
         self.session = requests.Session()
         self.session.verify = self.verify_ssl
         self.session.headers.update({"User-Agent": "candor-cacti-poller/2.0"})
+        pool_size = max(20, settings.poll_workers + 12)
         adapter = HTTPAdapter(
-            pool_connections=max(4, settings.poll_workers),
-            pool_maxsize=max(4, settings.poll_workers),
+            pool_connections=pool_size,
+            pool_maxsize=pool_size,
             max_retries=0,
         )
         self.session.mount("http://", adapter)
@@ -1166,7 +1167,7 @@ def main() -> int:
         csv_text = cacti.fetch_graph_csv(target, graph_start, graph_end)
         min_ts: datetime | None = None
         if target.local_graph_id in backfilled_graph_ids:
-            cutoff_seconds = max(settings.lookback_seconds, 600)
+            cutoff_seconds = max(settings.lookback_seconds, 1800)
             min_ts = datetime.fromtimestamp(graph_end, tz=timezone.utc) - timedelta(seconds=cutoff_seconds)
         _metadata, points, peak_bps = parse_cacti_csv(
             csv_text, target, settings.cacti_timezone, min_timestamp=min_ts
@@ -1175,8 +1176,8 @@ def main() -> int:
 
     def _poll_rt_one(target: GraphTarget, graph_start: int, graph_end: int) -> list[Point]:
         csv_text = cacti.fetch_realtime_graph_csv(target, graph_start, graph_end)
-        # Keep recent 10m window so latest non-NaN RRD bucket is never dropped between flushes
-        cutoff = datetime.fromtimestamp(graph_end, tz=timezone.utc) - timedelta(seconds=600)
+        # Keep recent 30m window so latest non-NaN RRD bucket is never dropped between Cacti flushes
+        cutoff = datetime.fromtimestamp(graph_end, tz=timezone.utc) - timedelta(seconds=1800)
         _meta, pts, _peak = parse_cacti_csv(
             csv_text, target, settings.cacti_timezone, min_timestamp=cutoff
         )
