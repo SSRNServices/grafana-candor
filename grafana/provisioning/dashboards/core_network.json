@@ -2776,38 +2776,39 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
+              "id": "byFrameRefID",
+              "options": "A"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "thresholds"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Inbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
               }
             ]
           },
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
+              "id": "byFrameRefID",
+              "options": "B"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#5794F2",
-                  "mode": "fixed"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Outbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-yellow",
+                  "mode": "fixed"
+                }
               }
             ]
           }
@@ -2832,7 +2833,7 @@
         },
         "tooltip": {
           "mode": "multi",
-          "sort": "none"
+          "sort": "desc"
         }
       },
       "targets": [
@@ -2841,8 +2842,16 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and (r._field == \"inbound\" or r._field == \"outbound\") and r.link == \"ILL-TATA\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"ILL-TATA\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"inbound\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"outbound\" and r.link == \"ILL-TATA\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: -r._value }))\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"outbound\")",
+          "refId": "B"
         }
       ],
       "title": "ILL-TATA \u2014 GK-INTERNET-SW",
@@ -2916,38 +2925,39 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
+              "id": "byFrameRefID",
+              "options": "A"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "thresholds"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Inbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
               }
             ]
           },
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
+              "id": "byFrameRefID",
+              "options": "B"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#5794F2",
-                  "mode": "fixed"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Outbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-yellow",
+                  "mode": "fixed"
+                }
               }
             ]
           }
@@ -2972,7 +2982,7 @@
         },
         "tooltip": {
           "mode": "multi",
-          "sort": "none"
+          "sort": "desc"
         }
       },
       "targets": [
@@ -2981,8 +2991,16 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and (r._field == \"inbound\" or r._field == \"outbound\") and r.link == \"DE-CIX\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"DE-CIX\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"inbound\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"outbound\" and r.link == \"DE-CIX\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: -r._value }))\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"outbound\")",
+          "refId": "B"
         }
       ],
       "title": "DE-CIX \u2014 GK-MIX-PEERING",
@@ -3056,38 +3074,39 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
+              "id": "byFrameRefID",
+              "options": "A"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "thresholds"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Inbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
               }
             ]
           },
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
+              "id": "byFrameRefID",
+              "options": "B"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#5794F2",
-                  "mode": "fixed"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Outbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-yellow",
+                  "mode": "fixed"
+                }
               }
             ]
           }
@@ -3112,7 +3131,7 @@
         },
         "tooltip": {
           "mode": "multi",
-          "sort": "none"
+          "sort": "desc"
         }
       },
       "targets": [
@@ -3121,8 +3140,16 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and (r._field == \"inbound\" or r._field == \"outbound\") and r.link == \"Extreem Peering\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Extreem Peering\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"inbound\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"outbound\" and r.link == \"Extreem Peering\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: -r._value }))\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"outbound\")",
+          "refId": "B"
         }
       ],
       "title": "Extreem Peering \u2014 GK-MIX-PEERING",
@@ -3209,38 +3236,39 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
+              "id": "byFrameRefID",
+              "options": "A"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "thresholds"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Inbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
               }
             ]
           },
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
+              "id": "byFrameRefID",
+              "options": "B"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#5794F2",
-                  "mode": "fixed"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Outbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-yellow",
+                  "mode": "fixed"
+                }
               }
             ]
           }
@@ -3265,7 +3293,7 @@
         },
         "tooltip": {
           "mode": "multi",
-          "sort": "none"
+          "sort": "desc"
         }
       },
       "targets": [
@@ -3274,8 +3302,16 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and (r._field == \"inbound\" or r._field == \"outbound\") and r.link == \"Google CDN\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google CDN\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"inbound\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"outbound\" and r.link == \"Google CDN\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: -r._value }))\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"outbound\")",
+          "refId": "B"
         }
       ],
       "title": "Google CDN \u2014 GK-MIX-PEERING",
@@ -3349,38 +3385,39 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
+              "id": "byFrameRefID",
+              "options": "A"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "thresholds"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Inbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
               }
             ]
           },
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
+              "id": "byFrameRefID",
+              "options": "B"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#5794F2",
-                  "mode": "fixed"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Outbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-yellow",
+                  "mode": "fixed"
+                }
               }
             ]
           }
@@ -3405,7 +3442,7 @@
         },
         "tooltip": {
           "mode": "multi",
-          "sort": "none"
+          "sort": "desc"
         }
       },
       "targets": [
@@ -3414,8 +3451,16 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and (r._field == \"inbound\" or r._field == \"outbound\") and r.link == \"Google PNI \u2014 GK-MIX\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google PNI \u2014 GK-MIX\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"inbound\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"outbound\" and r.link == \"Google PNI \u2014 GK-MIX\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: -r._value }))\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"outbound\")",
+          "refId": "B"
         }
       ],
       "title": "Google PNI \u2014 GK-MIX-PEERING",
@@ -3489,38 +3534,39 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
+              "id": "byFrameRefID",
+              "options": "A"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "thresholds"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Inbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
               }
             ]
           },
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
+              "id": "byFrameRefID",
+              "options": "B"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#5794F2",
-                  "mode": "fixed"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Outbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-yellow",
+                  "mode": "fixed"
+                }
               }
             ]
           }
@@ -3545,7 +3591,7 @@
         },
         "tooltip": {
           "mode": "multi",
-          "sort": "none"
+          "sort": "desc"
         }
       },
       "targets": [
@@ -3554,8 +3600,16 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and (r._field == \"inbound\" or r._field == \"outbound\") and r.link == \"Google PNI \u2014 SIFY-MIX\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google PNI \u2014 SIFY-MIX\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"inbound\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"outbound\" and r.link == \"Google PNI \u2014 SIFY-MIX\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: -r._value }))\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"outbound\")",
+          "refId": "B"
         }
       ],
       "title": "Google PNI \u2014 SIFY-MIX-SW",
@@ -3642,38 +3696,39 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
+              "id": "byFrameRefID",
+              "options": "A"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "thresholds"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Inbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
               }
             ]
           },
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
+              "id": "byFrameRefID",
+              "options": "B"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#5794F2",
-                  "mode": "fixed"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Outbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-yellow",
+                  "mode": "fixed"
+                }
               }
             ]
           }
@@ -3698,7 +3753,7 @@
         },
         "tooltip": {
           "mode": "multi",
-          "sort": "none"
+          "sort": "desc"
         }
       },
       "targets": [
@@ -3707,8 +3762,16 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and (r._field == \"inbound\" or r._field == \"outbound\") and r.link == \"Netflix\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Netflix\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"inbound\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"outbound\" and r.link == \"Netflix\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: -r._value }))\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"outbound\")",
+          "refId": "B"
         }
       ],
       "title": "Netflix \u2014 GK-MIX-PEERING",
@@ -3782,38 +3845,39 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
+              "id": "byFrameRefID",
+              "options": "A"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "thresholds"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Inbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
               }
             ]
           },
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
+              "id": "byFrameRefID",
+              "options": "B"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#5794F2",
-                  "mode": "fixed"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Outbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-yellow",
+                  "mode": "fixed"
+                }
               }
             ]
           }
@@ -3838,7 +3902,7 @@
         },
         "tooltip": {
           "mode": "multi",
-          "sort": "none"
+          "sort": "desc"
         }
       },
       "targets": [
@@ -3847,8 +3911,16 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and (r._field == \"inbound\" or r._field == \"outbound\") and r.link == \"Amazon\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Amazon\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"inbound\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"outbound\" and r.link == \"Amazon\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: -r._value }))\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"outbound\")",
+          "refId": "B"
         }
       ],
       "title": "Amazon \u2014 GK-MIX-PEERING",
@@ -3922,38 +3994,39 @@
         "overrides": [
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^inbound\\b/"
+              "id": "byFrameRefID",
+              "options": "A"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "thresholds"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Inbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
               }
             ]
           },
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": "/^outbound\\b/"
+              "id": "byFrameRefID",
+              "options": "B"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "fixedColor": "#5794F2",
-                  "mode": "fixed"
-                }
-              },
-              {
                 "id": "displayName",
                 "value": "Outbound"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "semi-dark-yellow",
+                  "mode": "fixed"
+                }
               }
             ]
           }
@@ -3978,7 +4051,7 @@
         },
         "tooltip": {
           "mode": "multi",
-          "sort": "none"
+          "sort": "desc"
         }
       },
       "targets": [
@@ -3987,8 +4060,16 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and (r._field == \"inbound\" or r._field == \"outbound\") and r.link == \"Akamai\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: if r._field == \"outbound\" then -r._value else r._value }))\n  |> yield(name: \"core_traffic\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Akamai\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"inbound\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"outbound\" and r.link == \"Akamai\")\n  |> group(columns: [\"_field\"])\n  |> aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |> map(fn: (r) => ({ r with _value: -r._value }))\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])\n  |> yield(name: \"outbound\")",
+          "refId": "B"
         }
       ],
       "title": "Akamai \u2014 GK-MIX-PEERING",
@@ -4024,6 +4105,6 @@
   "timezone": "browser",
   "title": "Core Network",
   "uid": "candor-core-network",
-  "version": 13,
+  "version": 14,
   "weekStart": ""
 }
