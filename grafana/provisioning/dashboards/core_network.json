@@ -28,7 +28,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "ILL-TATA \u2014 Live Inbound \u00b7 Threshold: 15 Gb/s (\u2713 NORMAL < 12 Gb/s, \u26a0 MAJOR 12\u2013<15 Gb/s, \u25b2 CRITICAL \u2265 15 Gb/s)",
+      "description": "ILL-TATA \u2014 Live Inbound \u00b7 Threshold: 15 Gb/s (\u2713 < 12 Gb/s, \u26a0 12\u2013<15 Gb/s, \u25b2 \u2265 15 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -122,15 +122,15 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "rgba(115, 191, 105, 0.22)",
+                      "color": "#73BF69",
                       "value": null
                     },
                     {
-                      "color": "rgba(234, 184, 57, 0.24)",
+                      "color": "#EAB839",
                       "value": 12000000000
                     },
                     {
-                      "color": "rgba(242, 73, 92, 0.26)",
+                      "color": "#F2495C",
                       "value": 15000000000
                     }
                   ]
@@ -147,7 +147,7 @@
                       "result": {
                         "color": "#F2495C",
                         "index": 0,
-                        "text": "\u25b2 CRITICAL"
+                        "text": "\u25b2"
                       }
                     }
                   },
@@ -159,7 +159,7 @@
                       "result": {
                         "color": "#EAB839",
                         "index": 1,
-                        "text": "\u26a0 MAJOR"
+                        "text": "\u26a0"
                       }
                     }
                   },
@@ -171,7 +171,7 @@
                       "result": {
                         "color": "#73BF69",
                         "index": 2,
-                        "text": "\u2713 NORMAL"
+                        "text": "\u2713"
                       }
                     }
                   }
@@ -248,26 +248,25 @@
             {
               "background": {
                 "color": {
-                  "field": "status",
-                  "fixed": "rgba(115, 191, 105, 0.22)"
+                  "fixed": "transparent"
                 }
               },
               "border": {
                 "color": {
-                  "fixed": "rgba(255, 255, 255, 0.14)"
+                  "fixed": "transparent"
                 },
-                "radius": 6,
-                "width": 1
+                "width": 0
               },
               "config": {
                 "align": "center",
                 "color": {
-                  "fixed": "#FFFFFF"
+                  "field": "status",
+                  "fixed": "#73BF69"
                 },
-                "size": 12,
+                "size": 18,
                 "text": {
                   "field": "status",
-                  "fixed": "\u2713 NORMAL",
+                  "fixed": "\u2713",
                   "mode": "field"
                 },
                 "valign": "middle"
@@ -278,10 +277,10 @@
               },
               "name": "severity_badge",
               "placement": {
-                "height": 26,
-                "right": 12,
-                "top": 8,
-                "width": 116
+                "height": 24,
+                "right": 10,
+                "top": 6,
+                "width": 24
               },
               "type": "metric-value"
             }
@@ -326,7 +325,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "DE-CIX \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (\u2713 NORMAL < 8 Gb/s, \u26a0 MAJOR 8\u2013<10 Gb/s, \u25b2 CRITICAL \u2265 10 Gb/s)",
+      "description": "DE-CIX \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (\u2713 < 8 Gb/s, \u26a0 8\u2013<10 Gb/s, \u25b2 \u2265 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -420,15 +419,15 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "rgba(115, 191, 105, 0.22)",
+                      "color": "#73BF69",
                       "value": null
                     },
                     {
-                      "color": "rgba(234, 184, 57, 0.24)",
+                      "color": "#EAB839",
                       "value": 8000000000
                     },
                     {
-                      "color": "rgba(242, 73, 92, 0.26)",
+                      "color": "#F2495C",
                       "value": 10000000000
                     }
                   ]
@@ -445,7 +444,7 @@
                       "result": {
                         "color": "#F2495C",
                         "index": 0,
-                        "text": "\u25b2 CRITICAL"
+                        "text": "\u25b2"
                       }
                     }
                   },
@@ -457,7 +456,7 @@
                       "result": {
                         "color": "#EAB839",
                         "index": 1,
-                        "text": "\u26a0 MAJOR"
+                        "text": "\u26a0"
                       }
                     }
                   },
@@ -469,7 +468,7 @@
                       "result": {
                         "color": "#73BF69",
                         "index": 2,
-                        "text": "\u2713 NORMAL"
+                        "text": "\u2713"
                       }
                     }
                   }
@@ -546,26 +545,25 @@
             {
               "background": {
                 "color": {
-                  "field": "status",
-                  "fixed": "rgba(115, 191, 105, 0.22)"
+                  "fixed": "transparent"
                 }
               },
               "border": {
                 "color": {
-                  "fixed": "rgba(255, 255, 255, 0.14)"
+                  "fixed": "transparent"
                 },
-                "radius": 6,
-                "width": 1
+                "width": 0
               },
               "config": {
                 "align": "center",
                 "color": {
-                  "fixed": "#FFFFFF"
+                  "field": "status",
+                  "fixed": "#73BF69"
                 },
-                "size": 12,
+                "size": 18,
                 "text": {
                   "field": "status",
-                  "fixed": "\u2713 NORMAL",
+                  "fixed": "\u2713",
                   "mode": "field"
                 },
                 "valign": "middle"
@@ -576,10 +574,10 @@
               },
               "name": "severity_badge",
               "placement": {
-                "height": 26,
-                "right": 12,
-                "top": 8,
-                "width": 116
+                "height": 24,
+                "right": 10,
+                "top": 6,
+                "width": 24
               },
               "type": "metric-value"
             }
@@ -624,7 +622,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Extreem Peering \u2014 Live Inbound \u00b7 Threshold: 20 Gb/s (\u2713 NORMAL < 16 Gb/s, \u26a0 MAJOR 16\u2013<20 Gb/s, \u25b2 CRITICAL \u2265 20 Gb/s)",
+      "description": "Extreem Peering \u2014 Live Inbound \u00b7 Threshold: 20 Gb/s (\u2713 < 16 Gb/s, \u26a0 16\u2013<20 Gb/s, \u25b2 \u2265 20 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -718,15 +716,15 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "rgba(115, 191, 105, 0.22)",
+                      "color": "#73BF69",
                       "value": null
                     },
                     {
-                      "color": "rgba(234, 184, 57, 0.24)",
+                      "color": "#EAB839",
                       "value": 16000000000
                     },
                     {
-                      "color": "rgba(242, 73, 92, 0.26)",
+                      "color": "#F2495C",
                       "value": 20000000000
                     }
                   ]
@@ -743,7 +741,7 @@
                       "result": {
                         "color": "#F2495C",
                         "index": 0,
-                        "text": "\u25b2 CRITICAL"
+                        "text": "\u25b2"
                       }
                     }
                   },
@@ -755,7 +753,7 @@
                       "result": {
                         "color": "#EAB839",
                         "index": 1,
-                        "text": "\u26a0 MAJOR"
+                        "text": "\u26a0"
                       }
                     }
                   },
@@ -767,7 +765,7 @@
                       "result": {
                         "color": "#73BF69",
                         "index": 2,
-                        "text": "\u2713 NORMAL"
+                        "text": "\u2713"
                       }
                     }
                   }
@@ -844,26 +842,25 @@
             {
               "background": {
                 "color": {
-                  "field": "status",
-                  "fixed": "rgba(115, 191, 105, 0.22)"
+                  "fixed": "transparent"
                 }
               },
               "border": {
                 "color": {
-                  "fixed": "rgba(255, 255, 255, 0.14)"
+                  "fixed": "transparent"
                 },
-                "radius": 6,
-                "width": 1
+                "width": 0
               },
               "config": {
                 "align": "center",
                 "color": {
-                  "fixed": "#FFFFFF"
+                  "field": "status",
+                  "fixed": "#73BF69"
                 },
-                "size": 12,
+                "size": 18,
                 "text": {
                   "field": "status",
-                  "fixed": "\u2713 NORMAL",
+                  "fixed": "\u2713",
                   "mode": "field"
                 },
                 "valign": "middle"
@@ -874,10 +871,10 @@
               },
               "name": "severity_badge",
               "placement": {
-                "height": 26,
-                "right": 12,
-                "top": 8,
-                "width": 116
+                "height": 24,
+                "right": 10,
+                "top": 6,
+                "width": 24
               },
               "type": "metric-value"
             }
@@ -922,7 +919,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google CDN \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (\u2713 NORMAL < 24 Gb/s, \u26a0 MAJOR 24\u2013<30 Gb/s, \u25b2 CRITICAL \u2265 30 Gb/s)",
+      "description": "Google CDN \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (\u2713 < 24 Gb/s, \u26a0 24\u2013<30 Gb/s, \u25b2 \u2265 30 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1016,15 +1013,15 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "rgba(115, 191, 105, 0.22)",
+                      "color": "#73BF69",
                       "value": null
                     },
                     {
-                      "color": "rgba(234, 184, 57, 0.24)",
+                      "color": "#EAB839",
                       "value": 24000000000
                     },
                     {
-                      "color": "rgba(242, 73, 92, 0.26)",
+                      "color": "#F2495C",
                       "value": 30000000000
                     }
                   ]
@@ -1041,7 +1038,7 @@
                       "result": {
                         "color": "#F2495C",
                         "index": 0,
-                        "text": "\u25b2 CRITICAL"
+                        "text": "\u25b2"
                       }
                     }
                   },
@@ -1053,7 +1050,7 @@
                       "result": {
                         "color": "#EAB839",
                         "index": 1,
-                        "text": "\u26a0 MAJOR"
+                        "text": "\u26a0"
                       }
                     }
                   },
@@ -1065,7 +1062,7 @@
                       "result": {
                         "color": "#73BF69",
                         "index": 2,
-                        "text": "\u2713 NORMAL"
+                        "text": "\u2713"
                       }
                     }
                   }
@@ -1142,26 +1139,25 @@
             {
               "background": {
                 "color": {
-                  "field": "status",
-                  "fixed": "rgba(115, 191, 105, 0.22)"
+                  "fixed": "transparent"
                 }
               },
               "border": {
                 "color": {
-                  "fixed": "rgba(255, 255, 255, 0.14)"
+                  "fixed": "transparent"
                 },
-                "radius": 6,
-                "width": 1
+                "width": 0
               },
               "config": {
                 "align": "center",
                 "color": {
-                  "fixed": "#FFFFFF"
+                  "field": "status",
+                  "fixed": "#73BF69"
                 },
-                "size": 12,
+                "size": 18,
                 "text": {
                   "field": "status",
-                  "fixed": "\u2713 NORMAL",
+                  "fixed": "\u2713",
                   "mode": "field"
                 },
                 "valign": "middle"
@@ -1172,10 +1168,10 @@
               },
               "name": "severity_badge",
               "placement": {
-                "height": 26,
-                "right": 12,
-                "top": 8,
-                "width": 116
+                "height": 24,
+                "right": 10,
+                "top": 6,
+                "width": 24
               },
               "type": "metric-value"
             }
@@ -1220,7 +1216,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google PNI \u2014 GK-MIX \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (\u2713 NORMAL < 24 Gb/s, \u26a0 MAJOR 24\u2013<30 Gb/s, \u25b2 CRITICAL \u2265 30 Gb/s)",
+      "description": "Google PNI \u2014 GK-MIX \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (\u2713 < 24 Gb/s, \u26a0 24\u2013<30 Gb/s, \u25b2 \u2265 30 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1314,15 +1310,15 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "rgba(115, 191, 105, 0.22)",
+                      "color": "#73BF69",
                       "value": null
                     },
                     {
-                      "color": "rgba(234, 184, 57, 0.24)",
+                      "color": "#EAB839",
                       "value": 24000000000
                     },
                     {
-                      "color": "rgba(242, 73, 92, 0.26)",
+                      "color": "#F2495C",
                       "value": 30000000000
                     }
                   ]
@@ -1339,7 +1335,7 @@
                       "result": {
                         "color": "#F2495C",
                         "index": 0,
-                        "text": "\u25b2 CRITICAL"
+                        "text": "\u25b2"
                       }
                     }
                   },
@@ -1351,7 +1347,7 @@
                       "result": {
                         "color": "#EAB839",
                         "index": 1,
-                        "text": "\u26a0 MAJOR"
+                        "text": "\u26a0"
                       }
                     }
                   },
@@ -1363,7 +1359,7 @@
                       "result": {
                         "color": "#73BF69",
                         "index": 2,
-                        "text": "\u2713 NORMAL"
+                        "text": "\u2713"
                       }
                     }
                   }
@@ -1440,26 +1436,25 @@
             {
               "background": {
                 "color": {
-                  "field": "status",
-                  "fixed": "rgba(115, 191, 105, 0.22)"
+                  "fixed": "transparent"
                 }
               },
               "border": {
                 "color": {
-                  "fixed": "rgba(255, 255, 255, 0.14)"
+                  "fixed": "transparent"
                 },
-                "radius": 6,
-                "width": 1
+                "width": 0
               },
               "config": {
                 "align": "center",
                 "color": {
-                  "fixed": "#FFFFFF"
+                  "field": "status",
+                  "fixed": "#73BF69"
                 },
-                "size": 12,
+                "size": 18,
                 "text": {
                   "field": "status",
-                  "fixed": "\u2713 NORMAL",
+                  "fixed": "\u2713",
                   "mode": "field"
                 },
                 "valign": "middle"
@@ -1470,10 +1465,10 @@
               },
               "name": "severity_badge",
               "placement": {
-                "height": 26,
-                "right": 12,
-                "top": 8,
-                "width": 116
+                "height": 24,
+                "right": 10,
+                "top": 6,
+                "width": 24
               },
               "type": "metric-value"
             }
@@ -1518,7 +1513,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google PNI \u2014 SIFY-MIX \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (\u2713 NORMAL < 24 Gb/s, \u26a0 MAJOR 24\u2013<30 Gb/s, \u25b2 CRITICAL \u2265 30 Gb/s)",
+      "description": "Google PNI \u2014 SIFY-MIX \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (\u2713 < 24 Gb/s, \u26a0 24\u2013<30 Gb/s, \u25b2 \u2265 30 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1612,15 +1607,15 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "rgba(115, 191, 105, 0.22)",
+                      "color": "#73BF69",
                       "value": null
                     },
                     {
-                      "color": "rgba(234, 184, 57, 0.24)",
+                      "color": "#EAB839",
                       "value": 24000000000
                     },
                     {
-                      "color": "rgba(242, 73, 92, 0.26)",
+                      "color": "#F2495C",
                       "value": 30000000000
                     }
                   ]
@@ -1637,7 +1632,7 @@
                       "result": {
                         "color": "#F2495C",
                         "index": 0,
-                        "text": "\u25b2 CRITICAL"
+                        "text": "\u25b2"
                       }
                     }
                   },
@@ -1649,7 +1644,7 @@
                       "result": {
                         "color": "#EAB839",
                         "index": 1,
-                        "text": "\u26a0 MAJOR"
+                        "text": "\u26a0"
                       }
                     }
                   },
@@ -1661,7 +1656,7 @@
                       "result": {
                         "color": "#73BF69",
                         "index": 2,
-                        "text": "\u2713 NORMAL"
+                        "text": "\u2713"
                       }
                     }
                   }
@@ -1738,26 +1733,25 @@
             {
               "background": {
                 "color": {
-                  "field": "status",
-                  "fixed": "rgba(115, 191, 105, 0.22)"
+                  "fixed": "transparent"
                 }
               },
               "border": {
                 "color": {
-                  "fixed": "rgba(255, 255, 255, 0.14)"
+                  "fixed": "transparent"
                 },
-                "radius": 6,
-                "width": 1
+                "width": 0
               },
               "config": {
                 "align": "center",
                 "color": {
-                  "fixed": "#FFFFFF"
+                  "field": "status",
+                  "fixed": "#73BF69"
                 },
-                "size": 12,
+                "size": 18,
                 "text": {
                   "field": "status",
-                  "fixed": "\u2713 NORMAL",
+                  "fixed": "\u2713",
                   "mode": "field"
                 },
                 "valign": "middle"
@@ -1768,10 +1762,10 @@
               },
               "name": "severity_badge",
               "placement": {
-                "height": 26,
-                "right": 12,
-                "top": 8,
-                "width": 116
+                "height": 24,
+                "right": 10,
+                "top": 6,
+                "width": 24
               },
               "type": "metric-value"
             }
@@ -1816,7 +1810,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Netflix \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (\u2713 NORMAL < 8 Gb/s, \u26a0 MAJOR 8\u2013<10 Gb/s, \u25b2 CRITICAL \u2265 10 Gb/s)",
+      "description": "Netflix \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (\u2713 < 8 Gb/s, \u26a0 8\u2013<10 Gb/s, \u25b2 \u2265 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -1910,15 +1904,15 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "rgba(115, 191, 105, 0.22)",
+                      "color": "#73BF69",
                       "value": null
                     },
                     {
-                      "color": "rgba(234, 184, 57, 0.24)",
+                      "color": "#EAB839",
                       "value": 8000000000
                     },
                     {
-                      "color": "rgba(242, 73, 92, 0.26)",
+                      "color": "#F2495C",
                       "value": 10000000000
                     }
                   ]
@@ -1935,7 +1929,7 @@
                       "result": {
                         "color": "#F2495C",
                         "index": 0,
-                        "text": "\u25b2 CRITICAL"
+                        "text": "\u25b2"
                       }
                     }
                   },
@@ -1947,7 +1941,7 @@
                       "result": {
                         "color": "#EAB839",
                         "index": 1,
-                        "text": "\u26a0 MAJOR"
+                        "text": "\u26a0"
                       }
                     }
                   },
@@ -1959,7 +1953,7 @@
                       "result": {
                         "color": "#73BF69",
                         "index": 2,
-                        "text": "\u2713 NORMAL"
+                        "text": "\u2713"
                       }
                     }
                   }
@@ -2036,26 +2030,25 @@
             {
               "background": {
                 "color": {
-                  "field": "status",
-                  "fixed": "rgba(115, 191, 105, 0.22)"
+                  "fixed": "transparent"
                 }
               },
               "border": {
                 "color": {
-                  "fixed": "rgba(255, 255, 255, 0.14)"
+                  "fixed": "transparent"
                 },
-                "radius": 6,
-                "width": 1
+                "width": 0
               },
               "config": {
                 "align": "center",
                 "color": {
-                  "fixed": "#FFFFFF"
+                  "field": "status",
+                  "fixed": "#73BF69"
                 },
-                "size": 12,
+                "size": 18,
                 "text": {
                   "field": "status",
-                  "fixed": "\u2713 NORMAL",
+                  "fixed": "\u2713",
                   "mode": "field"
                 },
                 "valign": "middle"
@@ -2066,10 +2059,10 @@
               },
               "name": "severity_badge",
               "placement": {
-                "height": 26,
-                "right": 12,
-                "top": 8,
-                "width": 116
+                "height": 24,
+                "right": 10,
+                "top": 6,
+                "width": 24
               },
               "type": "metric-value"
             }
@@ -2114,7 +2107,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Amazon \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (\u2713 NORMAL < 8 Gb/s, \u26a0 MAJOR 8\u2013<10 Gb/s, \u25b2 CRITICAL \u2265 10 Gb/s)",
+      "description": "Amazon \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (\u2713 < 8 Gb/s, \u26a0 8\u2013<10 Gb/s, \u25b2 \u2265 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2208,15 +2201,15 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "rgba(115, 191, 105, 0.22)",
+                      "color": "#73BF69",
                       "value": null
                     },
                     {
-                      "color": "rgba(234, 184, 57, 0.24)",
+                      "color": "#EAB839",
                       "value": 8000000000
                     },
                     {
-                      "color": "rgba(242, 73, 92, 0.26)",
+                      "color": "#F2495C",
                       "value": 10000000000
                     }
                   ]
@@ -2233,7 +2226,7 @@
                       "result": {
                         "color": "#F2495C",
                         "index": 0,
-                        "text": "\u25b2 CRITICAL"
+                        "text": "\u25b2"
                       }
                     }
                   },
@@ -2245,7 +2238,7 @@
                       "result": {
                         "color": "#EAB839",
                         "index": 1,
-                        "text": "\u26a0 MAJOR"
+                        "text": "\u26a0"
                       }
                     }
                   },
@@ -2257,7 +2250,7 @@
                       "result": {
                         "color": "#73BF69",
                         "index": 2,
-                        "text": "\u2713 NORMAL"
+                        "text": "\u2713"
                       }
                     }
                   }
@@ -2334,26 +2327,25 @@
             {
               "background": {
                 "color": {
-                  "field": "status",
-                  "fixed": "rgba(115, 191, 105, 0.22)"
+                  "fixed": "transparent"
                 }
               },
               "border": {
                 "color": {
-                  "fixed": "rgba(255, 255, 255, 0.14)"
+                  "fixed": "transparent"
                 },
-                "radius": 6,
-                "width": 1
+                "width": 0
               },
               "config": {
                 "align": "center",
                 "color": {
-                  "fixed": "#FFFFFF"
+                  "field": "status",
+                  "fixed": "#73BF69"
                 },
-                "size": 12,
+                "size": 18,
                 "text": {
                   "field": "status",
-                  "fixed": "\u2713 NORMAL",
+                  "fixed": "\u2713",
                   "mode": "field"
                 },
                 "valign": "middle"
@@ -2364,10 +2356,10 @@
               },
               "name": "severity_badge",
               "placement": {
-                "height": 26,
-                "right": 12,
-                "top": 8,
-                "width": 116
+                "height": 24,
+                "right": 10,
+                "top": 6,
+                "width": 24
               },
               "type": "metric-value"
             }
@@ -2412,7 +2404,7 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Akamai \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (\u2713 NORMAL < 8 Gb/s, \u26a0 MAJOR 8\u2013<10 Gb/s, \u25b2 CRITICAL \u2265 10 Gb/s)",
+      "description": "Akamai \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (\u2713 < 8 Gb/s, \u26a0 8\u2013<10 Gb/s, \u25b2 \u2265 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -2506,15 +2498,15 @@
                   "mode": "absolute",
                   "steps": [
                     {
-                      "color": "rgba(115, 191, 105, 0.22)",
+                      "color": "#73BF69",
                       "value": null
                     },
                     {
-                      "color": "rgba(234, 184, 57, 0.24)",
+                      "color": "#EAB839",
                       "value": 8000000000
                     },
                     {
-                      "color": "rgba(242, 73, 92, 0.26)",
+                      "color": "#F2495C",
                       "value": 10000000000
                     }
                   ]
@@ -2531,7 +2523,7 @@
                       "result": {
                         "color": "#F2495C",
                         "index": 0,
-                        "text": "\u25b2 CRITICAL"
+                        "text": "\u25b2"
                       }
                     }
                   },
@@ -2543,7 +2535,7 @@
                       "result": {
                         "color": "#EAB839",
                         "index": 1,
-                        "text": "\u26a0 MAJOR"
+                        "text": "\u26a0"
                       }
                     }
                   },
@@ -2555,7 +2547,7 @@
                       "result": {
                         "color": "#73BF69",
                         "index": 2,
-                        "text": "\u2713 NORMAL"
+                        "text": "\u2713"
                       }
                     }
                   }
@@ -2632,26 +2624,25 @@
             {
               "background": {
                 "color": {
-                  "field": "status",
-                  "fixed": "rgba(115, 191, 105, 0.22)"
+                  "fixed": "transparent"
                 }
               },
               "border": {
                 "color": {
-                  "fixed": "rgba(255, 255, 255, 0.14)"
+                  "fixed": "transparent"
                 },
-                "radius": 6,
-                "width": 1
+                "width": 0
               },
               "config": {
                 "align": "center",
                 "color": {
-                  "fixed": "#FFFFFF"
+                  "field": "status",
+                  "fixed": "#73BF69"
                 },
-                "size": 12,
+                "size": 18,
                 "text": {
                   "field": "status",
-                  "fixed": "\u2713 NORMAL",
+                  "fixed": "\u2713",
                   "mode": "field"
                 },
                 "valign": "middle"
@@ -2662,10 +2653,10 @@
               },
               "name": "severity_badge",
               "placement": {
-                "height": 26,
-                "right": 12,
-                "top": 8,
-                "width": 116
+                "height": 24,
+                "right": 10,
+                "top": 6,
+                "width": 24
               },
               "type": "metric-value"
             }
@@ -4033,6 +4024,6 @@
   "timezone": "browser",
   "title": "Core Network",
   "uid": "candor-core-network",
-  "version": 12,
+  "version": 13,
   "weekStart": ""
 }
