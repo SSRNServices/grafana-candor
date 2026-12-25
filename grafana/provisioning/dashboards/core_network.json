@@ -28,12 +28,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "ILL-TATA \u2014 GK-INTERNET-SW \u2014 Live Inbound",
+      "description": "ILL-TATA \u2014 Live Inbound \u00b7 Threshold: 15 Gb/s (warn 12 Gb/s, crit 15 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
+            "mode": "thresholds"
           },
           "decimals": 2,
           "displayName": "Inbound",
@@ -42,8 +41,16 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#22C55E",
+                "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 12000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 15000000000
               }
             ]
           },
@@ -60,7 +67,7 @@
       "id": 1,
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "reduceOptions": {
@@ -93,12 +100,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "DE-CIX \u2014 GK-MIX-PEERING \u2014 Live Inbound",
+      "description": "DE-CIX \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (warn 8 Gb/s, crit 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
+            "mode": "thresholds"
           },
           "decimals": 2,
           "displayName": "Inbound",
@@ -107,8 +113,16 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#22C55E",
+                "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 8000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 10000000000
               }
             ]
           },
@@ -125,7 +139,7 @@
       "id": 2,
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "reduceOptions": {
@@ -158,12 +172,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Extreem Peering \u2014 GK-MIX-PEERING \u2014 Live Inbound",
+      "description": "Extreem Peering \u2014 Live Inbound \u00b7 Threshold: 20 Gb/s (warn 16 Gb/s, crit 20 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
+            "mode": "thresholds"
           },
           "decimals": 2,
           "displayName": "Inbound",
@@ -172,8 +185,16 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#22C55E",
+                "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 16000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 20000000000
               }
             ]
           },
@@ -190,7 +211,7 @@
       "id": 3,
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "reduceOptions": {
@@ -223,12 +244,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google CDN \u2014 GK-MIX-PEERING \u2014 Live Inbound",
+      "description": "Google CDN \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (warn 24 Gb/s, crit 30 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
+            "mode": "thresholds"
           },
           "decimals": 2,
           "displayName": "Inbound",
@@ -237,8 +257,16 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#22C55E",
+                "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 24000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 30000000000
               }
             ]
           },
@@ -255,7 +283,7 @@
       "id": 4,
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "reduceOptions": {
@@ -288,12 +316,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google PNI \u2014 GK-MIX-PEERING \u2014 Live Inbound",
+      "description": "Google PNI \u2014 GK-MIX \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (warn 24 Gb/s, crit 30 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
+            "mode": "thresholds"
           },
           "decimals": 2,
           "displayName": "Inbound",
@@ -302,8 +329,16 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#22C55E",
+                "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 24000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 30000000000
               }
             ]
           },
@@ -320,7 +355,7 @@
       "id": 5,
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "reduceOptions": {
@@ -353,12 +388,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google PNI \u2014 SIFY-MIX-SW \u2014 Live Inbound",
+      "description": "Google PNI \u2014 SIFY-MIX \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (warn 24 Gb/s, crit 30 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
+            "mode": "thresholds"
           },
           "decimals": 2,
           "displayName": "Inbound",
@@ -367,8 +401,16 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#22C55E",
+                "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 24000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 30000000000
               }
             ]
           },
@@ -385,7 +427,7 @@
       "id": 6,
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "reduceOptions": {
@@ -418,12 +460,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Netflix \u2014 GK-MIX-PEERING \u2014 Live Inbound",
+      "description": "Netflix \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (warn 8 Gb/s, crit 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
+            "mode": "thresholds"
           },
           "decimals": 2,
           "displayName": "Inbound",
@@ -432,8 +473,16 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#22C55E",
+                "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 8000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 10000000000
               }
             ]
           },
@@ -450,7 +499,7 @@
       "id": 7,
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "reduceOptions": {
@@ -483,12 +532,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Amazon \u2014 GK-MIX-PEERING \u2014 Live Inbound",
+      "description": "Amazon \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (warn 8 Gb/s, crit 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
+            "mode": "thresholds"
           },
           "decimals": 2,
           "displayName": "Inbound",
@@ -497,8 +545,16 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#22C55E",
+                "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 8000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 10000000000
               }
             ]
           },
@@ -515,7 +571,7 @@
       "id": 8,
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "reduceOptions": {
@@ -548,12 +604,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Akamai \u2014 GK-MIX-PEERING \u2014 Live Inbound",
+      "description": "Akamai \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (warn 8 Gb/s, crit 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "fixedColor": "#22C55E",
-            "mode": "fixed"
+            "mode": "thresholds"
           },
           "decimals": 2,
           "displayName": "Inbound",
@@ -562,8 +617,16 @@
             "mode": "absolute",
             "steps": [
               {
-                "color": "#22C55E",
+                "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 8000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 10000000000
               }
             ]
           },
@@ -580,7 +643,7 @@
       "id": 9,
       "options": {
         "colorMode": "value",
-        "graphMode": "area",
+        "graphMode": "none",
         "justifyMode": "auto",
         "orientation": "auto",
         "reduceOptions": {
@@ -626,11 +689,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "ILL-TATA \u2014 GK-INTERNET-SW",
+      "description": "ILL-TATA \u2014 GK-INTERNET-SW \u00b7 Threshold: 15 Gb/s (warn 12 Gb/s, crit 15 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
           "custom": {
             "axisBorderShow": false,
@@ -641,7 +704,7 @@
             "barAlignment": 0,
             "drawStyle": "line",
             "fillOpacity": 18,
-            "gradientMode": "opacity",
+            "gradientMode": "scheme",
             "hideFrom": {
               "legend": false,
               "tooltip": false,
@@ -661,7 +724,7 @@
               "mode": "none"
             },
             "thresholdsStyle": {
-              "mode": "off"
+              "mode": "dashed"
             }
           },
           "decimals": 2,
@@ -672,6 +735,14 @@
               {
                 "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 12000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 15000000000
               }
             ]
           },
@@ -687,8 +758,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
+                  "mode": "thresholds"
                 }
               },
               {
@@ -706,7 +776,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#F59E0B",
+                  "fixedColor": "#5794F2",
                   "mode": "fixed"
                 }
               },
@@ -759,11 +829,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "DE-CIX \u2014 GK-MIX-PEERING",
+      "description": "DE-CIX \u2014 GK-MIX-PEERING \u00b7 Threshold: 10 Gb/s (warn 8 Gb/s, crit 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
           "custom": {
             "axisBorderShow": false,
@@ -774,7 +844,7 @@
             "barAlignment": 0,
             "drawStyle": "line",
             "fillOpacity": 18,
-            "gradientMode": "opacity",
+            "gradientMode": "scheme",
             "hideFrom": {
               "legend": false,
               "tooltip": false,
@@ -794,7 +864,7 @@
               "mode": "none"
             },
             "thresholdsStyle": {
-              "mode": "off"
+              "mode": "dashed"
             }
           },
           "decimals": 2,
@@ -805,6 +875,14 @@
               {
                 "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 8000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 10000000000
               }
             ]
           },
@@ -820,8 +898,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
+                  "mode": "thresholds"
                 }
               },
               {
@@ -839,7 +916,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#F59E0B",
+                  "fixedColor": "#5794F2",
                   "mode": "fixed"
                 }
               },
@@ -892,11 +969,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Extreem Peering \u2014 GK-MIX-PEERING",
+      "description": "Extreem Peering \u2014 GK-MIX-PEERING \u00b7 Threshold: 20 Gb/s (warn 16 Gb/s, crit 20 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
           "custom": {
             "axisBorderShow": false,
@@ -907,7 +984,7 @@
             "barAlignment": 0,
             "drawStyle": "line",
             "fillOpacity": 18,
-            "gradientMode": "opacity",
+            "gradientMode": "scheme",
             "hideFrom": {
               "legend": false,
               "tooltip": false,
@@ -927,7 +1004,7 @@
               "mode": "none"
             },
             "thresholdsStyle": {
-              "mode": "off"
+              "mode": "dashed"
             }
           },
           "decimals": 2,
@@ -938,6 +1015,14 @@
               {
                 "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 16000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 20000000000
               }
             ]
           },
@@ -953,8 +1038,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
+                  "mode": "thresholds"
                 }
               },
               {
@@ -972,7 +1056,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#F59E0B",
+                  "fixedColor": "#5794F2",
                   "mode": "fixed"
                 }
               },
@@ -1038,11 +1122,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google CDN \u2014 GK-MIX-PEERING",
+      "description": "Google CDN \u2014 GK-MIX-PEERING \u00b7 Threshold: 30 Gb/s (warn 24 Gb/s, crit 30 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
           "custom": {
             "axisBorderShow": false,
@@ -1053,7 +1137,7 @@
             "barAlignment": 0,
             "drawStyle": "line",
             "fillOpacity": 18,
-            "gradientMode": "opacity",
+            "gradientMode": "scheme",
             "hideFrom": {
               "legend": false,
               "tooltip": false,
@@ -1073,7 +1157,7 @@
               "mode": "none"
             },
             "thresholdsStyle": {
-              "mode": "off"
+              "mode": "dashed"
             }
           },
           "decimals": 2,
@@ -1084,6 +1168,14 @@
               {
                 "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 24000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 30000000000
               }
             ]
           },
@@ -1099,8 +1191,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
+                  "mode": "thresholds"
                 }
               },
               {
@@ -1118,7 +1209,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#F59E0B",
+                  "fixedColor": "#5794F2",
                   "mode": "fixed"
                 }
               },
@@ -1171,11 +1262,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google PNI \u2014 GK-MIX-PEERING",
+      "description": "Google PNI \u2014 GK-MIX-PEERING \u00b7 Threshold: 30 Gb/s (warn 24 Gb/s, crit 30 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
           "custom": {
             "axisBorderShow": false,
@@ -1186,7 +1277,7 @@
             "barAlignment": 0,
             "drawStyle": "line",
             "fillOpacity": 18,
-            "gradientMode": "opacity",
+            "gradientMode": "scheme",
             "hideFrom": {
               "legend": false,
               "tooltip": false,
@@ -1206,7 +1297,7 @@
               "mode": "none"
             },
             "thresholdsStyle": {
-              "mode": "off"
+              "mode": "dashed"
             }
           },
           "decimals": 2,
@@ -1217,6 +1308,14 @@
               {
                 "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 24000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 30000000000
               }
             ]
           },
@@ -1232,8 +1331,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
+                  "mode": "thresholds"
                 }
               },
               {
@@ -1251,7 +1349,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#F59E0B",
+                  "fixedColor": "#5794F2",
                   "mode": "fixed"
                 }
               },
@@ -1304,11 +1402,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google PNI \u2014 SIFY-MIX-SW",
+      "description": "Google PNI \u2014 SIFY-MIX-SW \u00b7 Threshold: 30 Gb/s (warn 24 Gb/s, crit 30 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
           "custom": {
             "axisBorderShow": false,
@@ -1319,7 +1417,7 @@
             "barAlignment": 0,
             "drawStyle": "line",
             "fillOpacity": 18,
-            "gradientMode": "opacity",
+            "gradientMode": "scheme",
             "hideFrom": {
               "legend": false,
               "tooltip": false,
@@ -1339,7 +1437,7 @@
               "mode": "none"
             },
             "thresholdsStyle": {
-              "mode": "off"
+              "mode": "dashed"
             }
           },
           "decimals": 2,
@@ -1350,6 +1448,14 @@
               {
                 "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 24000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 30000000000
               }
             ]
           },
@@ -1365,8 +1471,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
+                  "mode": "thresholds"
                 }
               },
               {
@@ -1384,7 +1489,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#F59E0B",
+                  "fixedColor": "#5794F2",
                   "mode": "fixed"
                 }
               },
@@ -1450,11 +1555,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Netflix \u2014 GK-MIX-PEERING",
+      "description": "Netflix \u2014 GK-MIX-PEERING \u00b7 Threshold: 10 Gb/s (warn 8 Gb/s, crit 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
           "custom": {
             "axisBorderShow": false,
@@ -1465,7 +1570,7 @@
             "barAlignment": 0,
             "drawStyle": "line",
             "fillOpacity": 18,
-            "gradientMode": "opacity",
+            "gradientMode": "scheme",
             "hideFrom": {
               "legend": false,
               "tooltip": false,
@@ -1485,7 +1590,7 @@
               "mode": "none"
             },
             "thresholdsStyle": {
-              "mode": "off"
+              "mode": "dashed"
             }
           },
           "decimals": 2,
@@ -1496,6 +1601,14 @@
               {
                 "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 8000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 10000000000
               }
             ]
           },
@@ -1511,8 +1624,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
+                  "mode": "thresholds"
                 }
               },
               {
@@ -1530,7 +1642,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#F59E0B",
+                  "fixedColor": "#5794F2",
                   "mode": "fixed"
                 }
               },
@@ -1583,11 +1695,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Amazon \u2014 GK-MIX-PEERING",
+      "description": "Amazon \u2014 GK-MIX-PEERING \u00b7 Threshold: 10 Gb/s (warn 8 Gb/s, crit 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
           "custom": {
             "axisBorderShow": false,
@@ -1598,7 +1710,7 @@
             "barAlignment": 0,
             "drawStyle": "line",
             "fillOpacity": 18,
-            "gradientMode": "opacity",
+            "gradientMode": "scheme",
             "hideFrom": {
               "legend": false,
               "tooltip": false,
@@ -1618,7 +1730,7 @@
               "mode": "none"
             },
             "thresholdsStyle": {
-              "mode": "off"
+              "mode": "dashed"
             }
           },
           "decimals": 2,
@@ -1629,6 +1741,14 @@
               {
                 "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 8000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 10000000000
               }
             ]
           },
@@ -1644,8 +1764,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
+                  "mode": "thresholds"
                 }
               },
               {
@@ -1663,7 +1782,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#F59E0B",
+                  "fixedColor": "#5794F2",
                   "mode": "fixed"
                 }
               },
@@ -1716,11 +1835,11 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Akamai \u2014 GK-MIX-PEERING",
+      "description": "Akamai \u2014 GK-MIX-PEERING \u00b7 Threshold: 10 Gb/s (warn 8 Gb/s, crit 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "palette-classic"
+            "mode": "thresholds"
           },
           "custom": {
             "axisBorderShow": false,
@@ -1731,7 +1850,7 @@
             "barAlignment": 0,
             "drawStyle": "line",
             "fillOpacity": 18,
-            "gradientMode": "opacity",
+            "gradientMode": "scheme",
             "hideFrom": {
               "legend": false,
               "tooltip": false,
@@ -1751,7 +1870,7 @@
               "mode": "none"
             },
             "thresholdsStyle": {
-              "mode": "off"
+              "mode": "dashed"
             }
           },
           "decimals": 2,
@@ -1762,6 +1881,14 @@
               {
                 "color": "green",
                 "value": null
+              },
+              {
+                "color": "semi-dark-yellow",
+                "value": 8000000000
+              },
+              {
+                "color": "semi-dark-red",
+                "value": 10000000000
               }
             ]
           },
@@ -1777,8 +1904,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#22C55E",
-                  "mode": "fixed"
+                  "mode": "thresholds"
                 }
               },
               {
@@ -1796,7 +1922,7 @@
               {
                 "id": "color",
                 "value": {
-                  "fixedColor": "#F59E0B",
+                  "fixedColor": "#5794F2",
                   "mode": "fixed"
                 }
               },
@@ -1873,6 +1999,6 @@
   "timezone": "browser",
   "title": "Core Network",
   "uid": "candor-core-network",
-  "version": 9,
+  "version": 10,
   "weekStart": ""
 }
