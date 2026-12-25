@@ -28,58 +28,277 @@
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "ILL-TATA \u2014 Live Inbound \u00b7 Threshold: 15 Gb/s (warn 12 Gb/s, crit 15 Gb/s)",
+      "description": "ILL-TATA \u2014 Live Inbound \u00b7 Threshold: 15 Gb/s (\u2713 NORMAL < 12 Gb/s, \u26a0 MAJOR 12\u2013<15 Gb/s, \u25b2 CRITICAL \u2265 15 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "decimals": 2,
-          "displayName": "Inbound",
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#73BF69",
                 "value": null
               },
               {
-                "color": "semi-dark-yellow",
+                "color": "#EAB839",
                 "value": 12000000000
               },
               {
-                "color": "semi-dark-red",
+                "color": "#F2495C",
                 "value": 15000000000
               }
             ]
-          },
-          "unit": "bps"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "throughput"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#73BF69",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 12000000000
+                    },
+                    {
+                      "color": "#F2495C",
+                      "value": 15000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "rgba(115, 191, 105, 0.22)",
+                      "value": null
+                    },
+                    {
+                      "color": "rgba(234, 184, 57, 0.24)",
+                      "value": 12000000000
+                    },
+                    {
+                      "color": "rgba(242, 73, 92, 0.26)",
+                      "value": 15000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 15000000000,
+                      "to": null,
+                      "result": {
+                        "color": "#F2495C",
+                        "index": 0,
+                        "text": "\u25b2 CRITICAL"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 12000000000,
+                      "to": 14999999999.9999,
+                      "result": {
+                        "color": "#EAB839",
+                        "index": 1,
+                        "text": "\u26a0 MAJOR"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": null,
+                      "to": 11999999999.9999,
+                      "result": {
+                        "color": "#73BF69",
+                        "index": 2,
+                        "text": "\u2713 NORMAL"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 3,
-        "w": 5,
+        "h": 4,
+        "w": 8,
         "x": 0,
         "y": 0
       },
       "id": 1,
+      "interval": "5s",
       "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
+        "inlineEditing": false,
+        "panZoom": false,
+        "root": {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "elements": [
+            {
+              "background": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "field": "throughput",
+                  "fixed": "#73BF69"
+                },
+                "size": 36,
+                "text": {
+                  "field": "throughput",
+                  "fixed": "",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "leftright",
+                "vertical": "center"
+              },
+              "name": "throughput_value",
+              "placement": {
+                "height": 60,
+                "left": 12,
+                "right": 12
+              },
+              "type": "metric-value"
+            },
+            {
+              "background": {
+                "color": {
+                  "field": "status",
+                  "fixed": "rgba(115, 191, 105, 0.22)"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "rgba(255, 255, 255, 0.14)"
+                },
+                "radius": 6,
+                "width": 1
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "fixed": "#FFFFFF"
+                },
+                "size": 12,
+                "text": {
+                  "field": "status",
+                  "fixed": "\u2713 NORMAL",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "right",
+                "vertical": "top"
+              },
+              "name": "severity_badge",
+              "placement": {
+                "height": 26,
+                "right": 12,
+                "top": 8,
+                "width": 116
+              },
+              "type": "metric-value"
+            }
           ],
-          "fields": "",
-          "values": false
+          "name": "Element 1766686240000",
+          "placement": {
+            "height": 100,
+            "left": 0,
+            "top": 0,
+            "width": 100
+          },
+          "type": "frame"
         },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
+        "showUI": false,
+        "tooltip": {
+          "disableForOneClick": true
+        }
       },
       "targets": [
         {
@@ -87,183 +306,297 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"ILL-TATA\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"ILL-TATA\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"throughput\"})\n  |> keep(columns: [\"_time\", \"throughput\"])\n  |> yield(name: \"throughput\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"ILL-TATA\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"status\"})\n  |> keep(columns: [\"_time\", \"status\"])\n  |> yield(name: \"status\")",
+          "refId": "B"
         }
       ],
       "title": "ILL-TATA",
-      "type": "stat",
-      "interval": "5s"
+      "type": "canvas"
     },
     {
       "datasource": {
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "ILL-TATA severity status \u2014 \u2713 NORMAL (< 12 Gb/s), \u26a0 MAJOR (12\u2013<15 Gb/s), \u26a0 CRITICAL (\u2265 15 Gb/s)",
+      "description": "DE-CIX \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (\u2713 NORMAL < 8 Gb/s, \u26a0 MAJOR 8\u2013<10 Gb/s, \u25b2 CRITICAL \u2265 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "decimals": 0,
-          "displayName": "Status",
-          "mappings": [
-            {
-              "type": "range",
-              "options": {
-                "from": 15000000000,
-                "to": null,
-                "result": {
-                  "color": "semi-dark-red",
-                  "index": 0,
-                  "text": "\u26a0 CRITICAL"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": 12000000000,
-                "to": 14999999999.9999,
-                "result": {
-                  "color": "semi-dark-yellow",
-                  "index": 1,
-                  "text": "\u26a0 MAJOR"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": null,
-                "to": 11999999999.9999,
-                "result": {
-                  "color": "green",
-                  "index": 2,
-                  "text": "\u2713 NORMAL"
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "semi-dark-yellow",
-                "value": 12000000000
-              },
-              {
-                "color": "semi-dark-red",
-                "value": 15000000000
-              }
-            ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 5,
-        "y": 0
-      },
-      "id": 101,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "valueSize": 18
-        },
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"ILL-TATA\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Status",
-      "type": "stat",
-      "interval": "5s"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "DE-CIX \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (warn 8 Gb/s, crit 10 Gb/s)",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "decimals": 2,
-          "displayName": "Inbound",
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#73BF69",
                 "value": null
               },
               {
-                "color": "semi-dark-yellow",
+                "color": "#EAB839",
                 "value": 8000000000
               },
               {
-                "color": "semi-dark-red",
+                "color": "#F2495C",
                 "value": 10000000000
               }
             ]
-          },
-          "unit": "bps"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "throughput"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#73BF69",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 8000000000
+                    },
+                    {
+                      "color": "#F2495C",
+                      "value": 10000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "rgba(115, 191, 105, 0.22)",
+                      "value": null
+                    },
+                    {
+                      "color": "rgba(234, 184, 57, 0.24)",
+                      "value": 8000000000
+                    },
+                    {
+                      "color": "rgba(242, 73, 92, 0.26)",
+                      "value": 10000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 10000000000,
+                      "to": null,
+                      "result": {
+                        "color": "#F2495C",
+                        "index": 0,
+                        "text": "\u25b2 CRITICAL"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 8000000000,
+                      "to": 9999999999.9999,
+                      "result": {
+                        "color": "#EAB839",
+                        "index": 1,
+                        "text": "\u26a0 MAJOR"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": null,
+                      "to": 7999999999.9999,
+                      "result": {
+                        "color": "#73BF69",
+                        "index": 2,
+                        "text": "\u2713 NORMAL"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 3,
-        "w": 5,
+        "h": 4,
+        "w": 8,
         "x": 8,
         "y": 0
       },
       "id": 2,
+      "interval": "5s",
       "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
+        "inlineEditing": false,
+        "panZoom": false,
+        "root": {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "elements": [
+            {
+              "background": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "field": "throughput",
+                  "fixed": "#73BF69"
+                },
+                "size": 36,
+                "text": {
+                  "field": "throughput",
+                  "fixed": "",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "leftright",
+                "vertical": "center"
+              },
+              "name": "throughput_value",
+              "placement": {
+                "height": 60,
+                "left": 12,
+                "right": 12
+              },
+              "type": "metric-value"
+            },
+            {
+              "background": {
+                "color": {
+                  "field": "status",
+                  "fixed": "rgba(115, 191, 105, 0.22)"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "rgba(255, 255, 255, 0.14)"
+                },
+                "radius": 6,
+                "width": 1
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "fixed": "#FFFFFF"
+                },
+                "size": 12,
+                "text": {
+                  "field": "status",
+                  "fixed": "\u2713 NORMAL",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "right",
+                "vertical": "top"
+              },
+              "name": "severity_badge",
+              "placement": {
+                "height": 26,
+                "right": 12,
+                "top": 8,
+                "width": 116
+              },
+              "type": "metric-value"
+            }
           ],
-          "fields": "",
-          "values": false
+          "name": "Element 1766686240000",
+          "placement": {
+            "height": 100,
+            "left": 0,
+            "top": 0,
+            "width": 100
+          },
+          "type": "frame"
         },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
+        "showUI": false,
+        "tooltip": {
+          "disableForOneClick": true
+        }
       },
       "targets": [
         {
@@ -271,183 +604,297 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"DE-CIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"DE-CIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"throughput\"})\n  |> keep(columns: [\"_time\", \"throughput\"])\n  |> yield(name: \"throughput\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"DE-CIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"status\"})\n  |> keep(columns: [\"_time\", \"status\"])\n  |> yield(name: \"status\")",
+          "refId": "B"
         }
       ],
       "title": "DE-CIX",
-      "type": "stat",
-      "interval": "5s"
+      "type": "canvas"
     },
     {
       "datasource": {
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "DE-CIX severity status \u2014 \u2713 NORMAL (< 8 Gb/s), \u26a0 MAJOR (8\u2013<10 Gb/s), \u26a0 CRITICAL (\u2265 10 Gb/s)",
+      "description": "Extreem Peering \u2014 Live Inbound \u00b7 Threshold: 20 Gb/s (\u2713 NORMAL < 16 Gb/s, \u26a0 MAJOR 16\u2013<20 Gb/s, \u25b2 CRITICAL \u2265 20 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "decimals": 0,
-          "displayName": "Status",
-          "mappings": [
-            {
-              "type": "range",
-              "options": {
-                "from": 10000000000,
-                "to": null,
-                "result": {
-                  "color": "semi-dark-red",
-                  "index": 0,
-                  "text": "\u26a0 CRITICAL"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": 8000000000,
-                "to": 9999999999.9999,
-                "result": {
-                  "color": "semi-dark-yellow",
-                  "index": 1,
-                  "text": "\u26a0 MAJOR"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": null,
-                "to": 7999999999.9999,
-                "result": {
-                  "color": "green",
-                  "index": 2,
-                  "text": "\u2713 NORMAL"
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "semi-dark-yellow",
-                "value": 8000000000
-              },
-              {
-                "color": "semi-dark-red",
-                "value": 10000000000
-              }
-            ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 13,
-        "y": 0
-      },
-      "id": 102,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "valueSize": 18
-        },
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"DE-CIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Status",
-      "type": "stat",
-      "interval": "5s"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Extreem Peering \u2014 Live Inbound \u00b7 Threshold: 20 Gb/s (warn 16 Gb/s, crit 20 Gb/s)",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "decimals": 2,
-          "displayName": "Inbound",
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#73BF69",
                 "value": null
               },
               {
-                "color": "semi-dark-yellow",
+                "color": "#EAB839",
                 "value": 16000000000
               },
               {
-                "color": "semi-dark-red",
+                "color": "#F2495C",
                 "value": 20000000000
               }
             ]
-          },
-          "unit": "bps"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "throughput"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#73BF69",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 16000000000
+                    },
+                    {
+                      "color": "#F2495C",
+                      "value": 20000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "rgba(115, 191, 105, 0.22)",
+                      "value": null
+                    },
+                    {
+                      "color": "rgba(234, 184, 57, 0.24)",
+                      "value": 16000000000
+                    },
+                    {
+                      "color": "rgba(242, 73, 92, 0.26)",
+                      "value": 20000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 20000000000,
+                      "to": null,
+                      "result": {
+                        "color": "#F2495C",
+                        "index": 0,
+                        "text": "\u25b2 CRITICAL"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 16000000000,
+                      "to": 19999999999.9999,
+                      "result": {
+                        "color": "#EAB839",
+                        "index": 1,
+                        "text": "\u26a0 MAJOR"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": null,
+                      "to": 15999999999.9999,
+                      "result": {
+                        "color": "#73BF69",
+                        "index": 2,
+                        "text": "\u2713 NORMAL"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 3,
-        "w": 5,
+        "h": 4,
+        "w": 8,
         "x": 16,
         "y": 0
       },
       "id": 3,
+      "interval": "5s",
       "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
+        "inlineEditing": false,
+        "panZoom": false,
+        "root": {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "elements": [
+            {
+              "background": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "field": "throughput",
+                  "fixed": "#73BF69"
+                },
+                "size": 36,
+                "text": {
+                  "field": "throughput",
+                  "fixed": "",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "leftright",
+                "vertical": "center"
+              },
+              "name": "throughput_value",
+              "placement": {
+                "height": 60,
+                "left": 12,
+                "right": 12
+              },
+              "type": "metric-value"
+            },
+            {
+              "background": {
+                "color": {
+                  "field": "status",
+                  "fixed": "rgba(115, 191, 105, 0.22)"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "rgba(255, 255, 255, 0.14)"
+                },
+                "radius": 6,
+                "width": 1
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "fixed": "#FFFFFF"
+                },
+                "size": 12,
+                "text": {
+                  "field": "status",
+                  "fixed": "\u2713 NORMAL",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "right",
+                "vertical": "top"
+              },
+              "name": "severity_badge",
+              "placement": {
+                "height": 26,
+                "right": 12,
+                "top": 8,
+                "width": 116
+              },
+              "type": "metric-value"
+            }
           ],
-          "fields": "",
-          "values": false
+          "name": "Element 1766686240000",
+          "placement": {
+            "height": 100,
+            "left": 0,
+            "top": 0,
+            "width": 100
+          },
+          "type": "frame"
         },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
+        "showUI": false,
+        "tooltip": {
+          "disableForOneClick": true
+        }
       },
       "targets": [
         {
@@ -455,183 +902,297 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Extreem Peering\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Extreem Peering\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"throughput\"})\n  |> keep(columns: [\"_time\", \"throughput\"])\n  |> yield(name: \"throughput\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Extreem Peering\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"status\"})\n  |> keep(columns: [\"_time\", \"status\"])\n  |> yield(name: \"status\")",
+          "refId": "B"
         }
       ],
       "title": "Extreem Peering",
-      "type": "stat",
-      "interval": "5s"
+      "type": "canvas"
     },
     {
       "datasource": {
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Extreem Peering severity status \u2014 \u2713 NORMAL (< 16 Gb/s), \u26a0 MAJOR (16\u2013<20 Gb/s), \u26a0 CRITICAL (\u2265 20 Gb/s)",
+      "description": "Google CDN \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (\u2713 NORMAL < 24 Gb/s, \u26a0 MAJOR 24\u2013<30 Gb/s, \u25b2 CRITICAL \u2265 30 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "decimals": 0,
-          "displayName": "Status",
-          "mappings": [
-            {
-              "type": "range",
-              "options": {
-                "from": 20000000000,
-                "to": null,
-                "result": {
-                  "color": "semi-dark-red",
-                  "index": 0,
-                  "text": "\u26a0 CRITICAL"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": 16000000000,
-                "to": 19999999999.9999,
-                "result": {
-                  "color": "semi-dark-yellow",
-                  "index": 1,
-                  "text": "\u26a0 MAJOR"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": null,
-                "to": 15999999999.9999,
-                "result": {
-                  "color": "green",
-                  "index": 2,
-                  "text": "\u2713 NORMAL"
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "semi-dark-yellow",
-                "value": 16000000000
-              },
-              {
-                "color": "semi-dark-red",
-                "value": 20000000000
-              }
-            ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 21,
-        "y": 0
-      },
-      "id": 103,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "valueSize": 18
-        },
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Extreem Peering\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Status",
-      "type": "stat",
-      "interval": "5s"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Google CDN \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (warn 24 Gb/s, crit 30 Gb/s)",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "decimals": 2,
-          "displayName": "Inbound",
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#73BF69",
                 "value": null
               },
               {
-                "color": "semi-dark-yellow",
+                "color": "#EAB839",
                 "value": 24000000000
               },
               {
-                "color": "semi-dark-red",
+                "color": "#F2495C",
                 "value": 30000000000
               }
             ]
-          },
-          "unit": "bps"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "throughput"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#73BF69",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 24000000000
+                    },
+                    {
+                      "color": "#F2495C",
+                      "value": 30000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "rgba(115, 191, 105, 0.22)",
+                      "value": null
+                    },
+                    {
+                      "color": "rgba(234, 184, 57, 0.24)",
+                      "value": 24000000000
+                    },
+                    {
+                      "color": "rgba(242, 73, 92, 0.26)",
+                      "value": 30000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 30000000000,
+                      "to": null,
+                      "result": {
+                        "color": "#F2495C",
+                        "index": 0,
+                        "text": "\u25b2 CRITICAL"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 24000000000,
+                      "to": 29999999999.9999,
+                      "result": {
+                        "color": "#EAB839",
+                        "index": 1,
+                        "text": "\u26a0 MAJOR"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": null,
+                      "to": 23999999999.9999,
+                      "result": {
+                        "color": "#73BF69",
+                        "index": 2,
+                        "text": "\u2713 NORMAL"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 3,
-        "w": 5,
+        "h": 4,
+        "w": 8,
         "x": 0,
-        "y": 3
+        "y": 4
       },
       "id": 4,
+      "interval": "5s",
       "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
+        "inlineEditing": false,
+        "panZoom": false,
+        "root": {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "elements": [
+            {
+              "background": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "field": "throughput",
+                  "fixed": "#73BF69"
+                },
+                "size": 36,
+                "text": {
+                  "field": "throughput",
+                  "fixed": "",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "leftright",
+                "vertical": "center"
+              },
+              "name": "throughput_value",
+              "placement": {
+                "height": 60,
+                "left": 12,
+                "right": 12
+              },
+              "type": "metric-value"
+            },
+            {
+              "background": {
+                "color": {
+                  "field": "status",
+                  "fixed": "rgba(115, 191, 105, 0.22)"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "rgba(255, 255, 255, 0.14)"
+                },
+                "radius": 6,
+                "width": 1
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "fixed": "#FFFFFF"
+                },
+                "size": 12,
+                "text": {
+                  "field": "status",
+                  "fixed": "\u2713 NORMAL",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "right",
+                "vertical": "top"
+              },
+              "name": "severity_badge",
+              "placement": {
+                "height": 26,
+                "right": 12,
+                "top": 8,
+                "width": 116
+              },
+              "type": "metric-value"
+            }
           ],
-          "fields": "",
-          "values": false
+          "name": "Element 1766686240000",
+          "placement": {
+            "height": 100,
+            "left": 0,
+            "top": 0,
+            "width": 100
+          },
+          "type": "frame"
         },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
+        "showUI": false,
+        "tooltip": {
+          "disableForOneClick": true
+        }
       },
       "targets": [
         {
@@ -639,183 +1200,297 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google CDN\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google CDN\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"throughput\"})\n  |> keep(columns: [\"_time\", \"throughput\"])\n  |> yield(name: \"throughput\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google CDN\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"status\"})\n  |> keep(columns: [\"_time\", \"status\"])\n  |> yield(name: \"status\")",
+          "refId": "B"
         }
       ],
       "title": "Google CDN",
-      "type": "stat",
-      "interval": "5s"
+      "type": "canvas"
     },
     {
       "datasource": {
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google CDN severity status \u2014 \u2713 NORMAL (< 24 Gb/s), \u26a0 MAJOR (24\u2013<30 Gb/s), \u26a0 CRITICAL (\u2265 30 Gb/s)",
+      "description": "Google PNI \u2014 GK-MIX \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (\u2713 NORMAL < 24 Gb/s, \u26a0 MAJOR 24\u2013<30 Gb/s, \u25b2 CRITICAL \u2265 30 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "decimals": 0,
-          "displayName": "Status",
-          "mappings": [
-            {
-              "type": "range",
-              "options": {
-                "from": 30000000000,
-                "to": null,
-                "result": {
-                  "color": "semi-dark-red",
-                  "index": 0,
-                  "text": "\u26a0 CRITICAL"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": 24000000000,
-                "to": 29999999999.9999,
-                "result": {
-                  "color": "semi-dark-yellow",
-                  "index": 1,
-                  "text": "\u26a0 MAJOR"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": null,
-                "to": 23999999999.9999,
-                "result": {
-                  "color": "green",
-                  "index": 2,
-                  "text": "\u2713 NORMAL"
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "semi-dark-yellow",
-                "value": 24000000000
-              },
-              {
-                "color": "semi-dark-red",
-                "value": 30000000000
-              }
-            ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 5,
-        "y": 3
-      },
-      "id": 104,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "valueSize": 18
-        },
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google CDN\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Status",
-      "type": "stat",
-      "interval": "5s"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Google PNI \u2014 GK-MIX \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (warn 24 Gb/s, crit 30 Gb/s)",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "decimals": 2,
-          "displayName": "Inbound",
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#73BF69",
                 "value": null
               },
               {
-                "color": "semi-dark-yellow",
+                "color": "#EAB839",
                 "value": 24000000000
               },
               {
-                "color": "semi-dark-red",
+                "color": "#F2495C",
                 "value": 30000000000
               }
             ]
-          },
-          "unit": "bps"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "throughput"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#73BF69",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 24000000000
+                    },
+                    {
+                      "color": "#F2495C",
+                      "value": 30000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "rgba(115, 191, 105, 0.22)",
+                      "value": null
+                    },
+                    {
+                      "color": "rgba(234, 184, 57, 0.24)",
+                      "value": 24000000000
+                    },
+                    {
+                      "color": "rgba(242, 73, 92, 0.26)",
+                      "value": 30000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 30000000000,
+                      "to": null,
+                      "result": {
+                        "color": "#F2495C",
+                        "index": 0,
+                        "text": "\u25b2 CRITICAL"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 24000000000,
+                      "to": 29999999999.9999,
+                      "result": {
+                        "color": "#EAB839",
+                        "index": 1,
+                        "text": "\u26a0 MAJOR"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": null,
+                      "to": 23999999999.9999,
+                      "result": {
+                        "color": "#73BF69",
+                        "index": 2,
+                        "text": "\u2713 NORMAL"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 3,
-        "w": 5,
+        "h": 4,
+        "w": 8,
         "x": 8,
-        "y": 3
+        "y": 4
       },
       "id": 5,
+      "interval": "5s",
       "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
+        "inlineEditing": false,
+        "panZoom": false,
+        "root": {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "elements": [
+            {
+              "background": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "field": "throughput",
+                  "fixed": "#73BF69"
+                },
+                "size": 36,
+                "text": {
+                  "field": "throughput",
+                  "fixed": "",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "leftright",
+                "vertical": "center"
+              },
+              "name": "throughput_value",
+              "placement": {
+                "height": 60,
+                "left": 12,
+                "right": 12
+              },
+              "type": "metric-value"
+            },
+            {
+              "background": {
+                "color": {
+                  "field": "status",
+                  "fixed": "rgba(115, 191, 105, 0.22)"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "rgba(255, 255, 255, 0.14)"
+                },
+                "radius": 6,
+                "width": 1
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "fixed": "#FFFFFF"
+                },
+                "size": 12,
+                "text": {
+                  "field": "status",
+                  "fixed": "\u2713 NORMAL",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "right",
+                "vertical": "top"
+              },
+              "name": "severity_badge",
+              "placement": {
+                "height": 26,
+                "right": 12,
+                "top": 8,
+                "width": 116
+              },
+              "type": "metric-value"
+            }
           ],
-          "fields": "",
-          "values": false
+          "name": "Element 1766686240000",
+          "placement": {
+            "height": 100,
+            "left": 0,
+            "top": 0,
+            "width": 100
+          },
+          "type": "frame"
         },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
+        "showUI": false,
+        "tooltip": {
+          "disableForOneClick": true
+        }
       },
       "targets": [
         {
@@ -823,183 +1498,297 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google PNI \u2014 GK-MIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google PNI \u2014 GK-MIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"throughput\"})\n  |> keep(columns: [\"_time\", \"throughput\"])\n  |> yield(name: \"throughput\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google PNI \u2014 GK-MIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"status\"})\n  |> keep(columns: [\"_time\", \"status\"])\n  |> yield(name: \"status\")",
+          "refId": "B"
         }
       ],
       "title": "Google PNI \u2014 GK-MIX",
-      "type": "stat",
-      "interval": "5s"
+      "type": "canvas"
     },
     {
       "datasource": {
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google PNI \u2014 GK-MIX severity status \u2014 \u2713 NORMAL (< 24 Gb/s), \u26a0 MAJOR (24\u2013<30 Gb/s), \u26a0 CRITICAL (\u2265 30 Gb/s)",
+      "description": "Google PNI \u2014 SIFY-MIX \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (\u2713 NORMAL < 24 Gb/s, \u26a0 MAJOR 24\u2013<30 Gb/s, \u25b2 CRITICAL \u2265 30 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "decimals": 0,
-          "displayName": "Status",
-          "mappings": [
-            {
-              "type": "range",
-              "options": {
-                "from": 30000000000,
-                "to": null,
-                "result": {
-                  "color": "semi-dark-red",
-                  "index": 0,
-                  "text": "\u26a0 CRITICAL"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": 24000000000,
-                "to": 29999999999.9999,
-                "result": {
-                  "color": "semi-dark-yellow",
-                  "index": 1,
-                  "text": "\u26a0 MAJOR"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": null,
-                "to": 23999999999.9999,
-                "result": {
-                  "color": "green",
-                  "index": 2,
-                  "text": "\u2713 NORMAL"
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "semi-dark-yellow",
-                "value": 24000000000
-              },
-              {
-                "color": "semi-dark-red",
-                "value": 30000000000
-              }
-            ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 13,
-        "y": 3
-      },
-      "id": 105,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "valueSize": 18
-        },
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google PNI \u2014 GK-MIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Status",
-      "type": "stat",
-      "interval": "5s"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Google PNI \u2014 SIFY-MIX \u2014 Live Inbound \u00b7 Threshold: 30 Gb/s (warn 24 Gb/s, crit 30 Gb/s)",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "decimals": 2,
-          "displayName": "Inbound",
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#73BF69",
                 "value": null
               },
               {
-                "color": "semi-dark-yellow",
+                "color": "#EAB839",
                 "value": 24000000000
               },
               {
-                "color": "semi-dark-red",
+                "color": "#F2495C",
                 "value": 30000000000
               }
             ]
-          },
-          "unit": "bps"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "throughput"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#73BF69",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 24000000000
+                    },
+                    {
+                      "color": "#F2495C",
+                      "value": 30000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "rgba(115, 191, 105, 0.22)",
+                      "value": null
+                    },
+                    {
+                      "color": "rgba(234, 184, 57, 0.24)",
+                      "value": 24000000000
+                    },
+                    {
+                      "color": "rgba(242, 73, 92, 0.26)",
+                      "value": 30000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 30000000000,
+                      "to": null,
+                      "result": {
+                        "color": "#F2495C",
+                        "index": 0,
+                        "text": "\u25b2 CRITICAL"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 24000000000,
+                      "to": 29999999999.9999,
+                      "result": {
+                        "color": "#EAB839",
+                        "index": 1,
+                        "text": "\u26a0 MAJOR"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": null,
+                      "to": 23999999999.9999,
+                      "result": {
+                        "color": "#73BF69",
+                        "index": 2,
+                        "text": "\u2713 NORMAL"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 3,
-        "w": 5,
+        "h": 4,
+        "w": 8,
         "x": 16,
-        "y": 3
+        "y": 4
       },
       "id": 6,
+      "interval": "5s",
       "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
+        "inlineEditing": false,
+        "panZoom": false,
+        "root": {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "elements": [
+            {
+              "background": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "field": "throughput",
+                  "fixed": "#73BF69"
+                },
+                "size": 36,
+                "text": {
+                  "field": "throughput",
+                  "fixed": "",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "leftright",
+                "vertical": "center"
+              },
+              "name": "throughput_value",
+              "placement": {
+                "height": 60,
+                "left": 12,
+                "right": 12
+              },
+              "type": "metric-value"
+            },
+            {
+              "background": {
+                "color": {
+                  "field": "status",
+                  "fixed": "rgba(115, 191, 105, 0.22)"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "rgba(255, 255, 255, 0.14)"
+                },
+                "radius": 6,
+                "width": 1
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "fixed": "#FFFFFF"
+                },
+                "size": 12,
+                "text": {
+                  "field": "status",
+                  "fixed": "\u2713 NORMAL",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "right",
+                "vertical": "top"
+              },
+              "name": "severity_badge",
+              "placement": {
+                "height": 26,
+                "right": 12,
+                "top": 8,
+                "width": 116
+              },
+              "type": "metric-value"
+            }
           ],
-          "fields": "",
-          "values": false
+          "name": "Element 1766686240000",
+          "placement": {
+            "height": 100,
+            "left": 0,
+            "top": 0,
+            "width": 100
+          },
+          "type": "frame"
         },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
+        "showUI": false,
+        "tooltip": {
+          "disableForOneClick": true
+        }
       },
       "targets": [
         {
@@ -1007,183 +1796,297 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google PNI \u2014 SIFY-MIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google PNI \u2014 SIFY-MIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"throughput\"})\n  |> keep(columns: [\"_time\", \"throughput\"])\n  |> yield(name: \"throughput\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google PNI \u2014 SIFY-MIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"status\"})\n  |> keep(columns: [\"_time\", \"status\"])\n  |> yield(name: \"status\")",
+          "refId": "B"
         }
       ],
       "title": "Google PNI \u2014 SIFY-MIX",
-      "type": "stat",
-      "interval": "5s"
+      "type": "canvas"
     },
     {
       "datasource": {
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Google PNI \u2014 SIFY-MIX severity status \u2014 \u2713 NORMAL (< 24 Gb/s), \u26a0 MAJOR (24\u2013<30 Gb/s), \u26a0 CRITICAL (\u2265 30 Gb/s)",
+      "description": "Netflix \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (\u2713 NORMAL < 8 Gb/s, \u26a0 MAJOR 8\u2013<10 Gb/s, \u25b2 CRITICAL \u2265 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "decimals": 0,
-          "displayName": "Status",
-          "mappings": [
-            {
-              "type": "range",
-              "options": {
-                "from": 30000000000,
-                "to": null,
-                "result": {
-                  "color": "semi-dark-red",
-                  "index": 0,
-                  "text": "\u26a0 CRITICAL"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": 24000000000,
-                "to": 29999999999.9999,
-                "result": {
-                  "color": "semi-dark-yellow",
-                  "index": 1,
-                  "text": "\u26a0 MAJOR"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": null,
-                "to": 23999999999.9999,
-                "result": {
-                  "color": "green",
-                  "index": 2,
-                  "text": "\u2713 NORMAL"
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "semi-dark-yellow",
-                "value": 24000000000
-              },
-              {
-                "color": "semi-dark-red",
-                "value": 30000000000
-              }
-            ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 21,
-        "y": 3
-      },
-      "id": 106,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "valueSize": 18
-        },
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Google PNI \u2014 SIFY-MIX\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Status",
-      "type": "stat",
-      "interval": "5s"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Netflix \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (warn 8 Gb/s, crit 10 Gb/s)",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "decimals": 2,
-          "displayName": "Inbound",
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#73BF69",
                 "value": null
               },
               {
-                "color": "semi-dark-yellow",
+                "color": "#EAB839",
                 "value": 8000000000
               },
               {
-                "color": "semi-dark-red",
+                "color": "#F2495C",
                 "value": 10000000000
               }
             ]
-          },
-          "unit": "bps"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "throughput"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#73BF69",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 8000000000
+                    },
+                    {
+                      "color": "#F2495C",
+                      "value": 10000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "rgba(115, 191, 105, 0.22)",
+                      "value": null
+                    },
+                    {
+                      "color": "rgba(234, 184, 57, 0.24)",
+                      "value": 8000000000
+                    },
+                    {
+                      "color": "rgba(242, 73, 92, 0.26)",
+                      "value": 10000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 10000000000,
+                      "to": null,
+                      "result": {
+                        "color": "#F2495C",
+                        "index": 0,
+                        "text": "\u25b2 CRITICAL"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 8000000000,
+                      "to": 9999999999.9999,
+                      "result": {
+                        "color": "#EAB839",
+                        "index": 1,
+                        "text": "\u26a0 MAJOR"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": null,
+                      "to": 7999999999.9999,
+                      "result": {
+                        "color": "#73BF69",
+                        "index": 2,
+                        "text": "\u2713 NORMAL"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 3,
-        "w": 5,
+        "h": 4,
+        "w": 8,
         "x": 0,
-        "y": 6
+        "y": 8
       },
       "id": 7,
+      "interval": "5s",
       "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
+        "inlineEditing": false,
+        "panZoom": false,
+        "root": {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "elements": [
+            {
+              "background": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "field": "throughput",
+                  "fixed": "#73BF69"
+                },
+                "size": 36,
+                "text": {
+                  "field": "throughput",
+                  "fixed": "",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "leftright",
+                "vertical": "center"
+              },
+              "name": "throughput_value",
+              "placement": {
+                "height": 60,
+                "left": 12,
+                "right": 12
+              },
+              "type": "metric-value"
+            },
+            {
+              "background": {
+                "color": {
+                  "field": "status",
+                  "fixed": "rgba(115, 191, 105, 0.22)"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "rgba(255, 255, 255, 0.14)"
+                },
+                "radius": 6,
+                "width": 1
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "fixed": "#FFFFFF"
+                },
+                "size": 12,
+                "text": {
+                  "field": "status",
+                  "fixed": "\u2713 NORMAL",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "right",
+                "vertical": "top"
+              },
+              "name": "severity_badge",
+              "placement": {
+                "height": 26,
+                "right": 12,
+                "top": 8,
+                "width": 116
+              },
+              "type": "metric-value"
+            }
           ],
-          "fields": "",
-          "values": false
+          "name": "Element 1766686240000",
+          "placement": {
+            "height": 100,
+            "left": 0,
+            "top": 0,
+            "width": 100
+          },
+          "type": "frame"
         },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
+        "showUI": false,
+        "tooltip": {
+          "disableForOneClick": true
+        }
       },
       "targets": [
         {
@@ -1191,183 +2094,297 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Netflix\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Netflix\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"throughput\"})\n  |> keep(columns: [\"_time\", \"throughput\"])\n  |> yield(name: \"throughput\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Netflix\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"status\"})\n  |> keep(columns: [\"_time\", \"status\"])\n  |> yield(name: \"status\")",
+          "refId": "B"
         }
       ],
       "title": "Netflix",
-      "type": "stat",
-      "interval": "5s"
+      "type": "canvas"
     },
     {
       "datasource": {
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Netflix severity status \u2014 \u2713 NORMAL (< 8 Gb/s), \u26a0 MAJOR (8\u2013<10 Gb/s), \u26a0 CRITICAL (\u2265 10 Gb/s)",
+      "description": "Amazon \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (\u2713 NORMAL < 8 Gb/s, \u26a0 MAJOR 8\u2013<10 Gb/s, \u25b2 CRITICAL \u2265 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "decimals": 0,
-          "displayName": "Status",
-          "mappings": [
-            {
-              "type": "range",
-              "options": {
-                "from": 10000000000,
-                "to": null,
-                "result": {
-                  "color": "semi-dark-red",
-                  "index": 0,
-                  "text": "\u26a0 CRITICAL"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": 8000000000,
-                "to": 9999999999.9999,
-                "result": {
-                  "color": "semi-dark-yellow",
-                  "index": 1,
-                  "text": "\u26a0 MAJOR"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": null,
-                "to": 7999999999.9999,
-                "result": {
-                  "color": "green",
-                  "index": 2,
-                  "text": "\u2713 NORMAL"
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "semi-dark-yellow",
-                "value": 8000000000
-              },
-              {
-                "color": "semi-dark-red",
-                "value": 10000000000
-              }
-            ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 5,
-        "y": 6
-      },
-      "id": 107,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "valueSize": 18
-        },
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Netflix\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Status",
-      "type": "stat",
-      "interval": "5s"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Amazon \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (warn 8 Gb/s, crit 10 Gb/s)",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "decimals": 2,
-          "displayName": "Inbound",
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#73BF69",
                 "value": null
               },
               {
-                "color": "semi-dark-yellow",
+                "color": "#EAB839",
                 "value": 8000000000
               },
               {
-                "color": "semi-dark-red",
+                "color": "#F2495C",
                 "value": 10000000000
               }
             ]
-          },
-          "unit": "bps"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "throughput"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#73BF69",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 8000000000
+                    },
+                    {
+                      "color": "#F2495C",
+                      "value": 10000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "rgba(115, 191, 105, 0.22)",
+                      "value": null
+                    },
+                    {
+                      "color": "rgba(234, 184, 57, 0.24)",
+                      "value": 8000000000
+                    },
+                    {
+                      "color": "rgba(242, 73, 92, 0.26)",
+                      "value": 10000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 10000000000,
+                      "to": null,
+                      "result": {
+                        "color": "#F2495C",
+                        "index": 0,
+                        "text": "\u25b2 CRITICAL"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 8000000000,
+                      "to": 9999999999.9999,
+                      "result": {
+                        "color": "#EAB839",
+                        "index": 1,
+                        "text": "\u26a0 MAJOR"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": null,
+                      "to": 7999999999.9999,
+                      "result": {
+                        "color": "#73BF69",
+                        "index": 2,
+                        "text": "\u2713 NORMAL"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 3,
-        "w": 5,
+        "h": 4,
+        "w": 8,
         "x": 8,
-        "y": 6
+        "y": 8
       },
       "id": 8,
+      "interval": "5s",
       "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
+        "inlineEditing": false,
+        "panZoom": false,
+        "root": {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "elements": [
+            {
+              "background": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "field": "throughput",
+                  "fixed": "#73BF69"
+                },
+                "size": 36,
+                "text": {
+                  "field": "throughput",
+                  "fixed": "",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "leftright",
+                "vertical": "center"
+              },
+              "name": "throughput_value",
+              "placement": {
+                "height": 60,
+                "left": 12,
+                "right": 12
+              },
+              "type": "metric-value"
+            },
+            {
+              "background": {
+                "color": {
+                  "field": "status",
+                  "fixed": "rgba(115, 191, 105, 0.22)"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "rgba(255, 255, 255, 0.14)"
+                },
+                "radius": 6,
+                "width": 1
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "fixed": "#FFFFFF"
+                },
+                "size": 12,
+                "text": {
+                  "field": "status",
+                  "fixed": "\u2713 NORMAL",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "right",
+                "vertical": "top"
+              },
+              "name": "severity_badge",
+              "placement": {
+                "height": 26,
+                "right": 12,
+                "top": 8,
+                "width": 116
+              },
+              "type": "metric-value"
+            }
           ],
-          "fields": "",
-          "values": false
+          "name": "Element 1766686240000",
+          "placement": {
+            "height": 100,
+            "left": 0,
+            "top": 0,
+            "width": 100
+          },
+          "type": "frame"
         },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
+        "showUI": false,
+        "tooltip": {
+          "disableForOneClick": true
+        }
       },
       "targets": [
         {
@@ -1375,183 +2392,297 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Amazon\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Amazon\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"throughput\"})\n  |> keep(columns: [\"_time\", \"throughput\"])\n  |> yield(name: \"throughput\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Amazon\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"status\"})\n  |> keep(columns: [\"_time\", \"status\"])\n  |> yield(name: \"status\")",
+          "refId": "B"
         }
       ],
       "title": "Amazon",
-      "type": "stat",
-      "interval": "5s"
+      "type": "canvas"
     },
     {
       "datasource": {
         "type": "influxdb",
         "uid": "influxdb-candor"
       },
-      "description": "Amazon severity status \u2014 \u2713 NORMAL (< 8 Gb/s), \u26a0 MAJOR (8\u2013<10 Gb/s), \u26a0 CRITICAL (\u2265 10 Gb/s)",
+      "description": "Akamai \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (\u2713 NORMAL < 8 Gb/s, \u26a0 MAJOR 8\u2013<10 Gb/s, \u25b2 CRITICAL \u2265 10 Gb/s)",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
-          "decimals": 0,
-          "displayName": "Status",
-          "mappings": [
-            {
-              "type": "range",
-              "options": {
-                "from": 10000000000,
-                "to": null,
-                "result": {
-                  "color": "semi-dark-red",
-                  "index": 0,
-                  "text": "\u26a0 CRITICAL"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": 8000000000,
-                "to": 9999999999.9999,
-                "result": {
-                  "color": "semi-dark-yellow",
-                  "index": 1,
-                  "text": "\u26a0 MAJOR"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": null,
-                "to": 7999999999.9999,
-                "result": {
-                  "color": "green",
-                  "index": 2,
-                  "text": "\u2713 NORMAL"
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "semi-dark-yellow",
-                "value": 8000000000
-              },
-              {
-                "color": "semi-dark-red",
-                "value": 10000000000
-              }
-            ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 13,
-        "y": 6
-      },
-      "id": 108,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "valueSize": 18
-        },
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Amazon\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Status",
-      "type": "stat",
-      "interval": "5s"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Akamai \u2014 Live Inbound \u00b7 Threshold: 10 Gb/s (warn 8 Gb/s, crit 10 Gb/s)",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "decimals": 2,
-          "displayName": "Inbound",
           "mappings": [],
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
-                "color": "green",
+                "color": "#73BF69",
                 "value": null
               },
               {
-                "color": "semi-dark-yellow",
+                "color": "#EAB839",
                 "value": 8000000000
               },
               {
-                "color": "semi-dark-red",
+                "color": "#F2495C",
                 "value": 10000000000
               }
             ]
-          },
-          "unit": "bps"
+          }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "throughput"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bps"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#73BF69",
+                      "value": null
+                    },
+                    {
+                      "color": "#EAB839",
+                      "value": 8000000000
+                    },
+                    {
+                      "color": "#F2495C",
+                      "value": 10000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": []
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "rgba(115, 191, 105, 0.22)",
+                      "value": null
+                    },
+                    {
+                      "color": "rgba(234, 184, 57, 0.24)",
+                      "value": 8000000000
+                    },
+                    {
+                      "color": "rgba(242, 73, 92, 0.26)",
+                      "value": 10000000000
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 10000000000,
+                      "to": null,
+                      "result": {
+                        "color": "#F2495C",
+                        "index": 0,
+                        "text": "\u25b2 CRITICAL"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": 8000000000,
+                      "to": 9999999999.9999,
+                      "result": {
+                        "color": "#EAB839",
+                        "index": 1,
+                        "text": "\u26a0 MAJOR"
+                      }
+                    }
+                  },
+                  {
+                    "type": "range",
+                    "options": {
+                      "from": null,
+                      "to": 7999999999.9999,
+                      "result": {
+                        "color": "#73BF69",
+                        "index": 2,
+                        "text": "\u2713 NORMAL"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
-        "h": 3,
-        "w": 5,
+        "h": 4,
+        "w": 8,
         "x": 16,
-        "y": 6
+        "y": 8
       },
       "id": 9,
+      "interval": "5s",
       "options": {
-        "colorMode": "value",
-        "graphMode": "none",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
+        "inlineEditing": false,
+        "panZoom": false,
+        "root": {
+          "background": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "border": {
+            "color": {
+              "fixed": "transparent"
+            }
+          },
+          "constraint": {
+            "horizontal": "left",
+            "vertical": "top"
+          },
+          "elements": [
+            {
+              "background": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "transparent"
+                }
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "field": "throughput",
+                  "fixed": "#73BF69"
+                },
+                "size": 36,
+                "text": {
+                  "field": "throughput",
+                  "fixed": "",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "leftright",
+                "vertical": "center"
+              },
+              "name": "throughput_value",
+              "placement": {
+                "height": 60,
+                "left": 12,
+                "right": 12
+              },
+              "type": "metric-value"
+            },
+            {
+              "background": {
+                "color": {
+                  "field": "status",
+                  "fixed": "rgba(115, 191, 105, 0.22)"
+                }
+              },
+              "border": {
+                "color": {
+                  "fixed": "rgba(255, 255, 255, 0.14)"
+                },
+                "radius": 6,
+                "width": 1
+              },
+              "config": {
+                "align": "center",
+                "color": {
+                  "fixed": "#FFFFFF"
+                },
+                "size": 12,
+                "text": {
+                  "field": "status",
+                  "fixed": "\u2713 NORMAL",
+                  "mode": "field"
+                },
+                "valign": "middle"
+              },
+              "constraint": {
+                "horizontal": "right",
+                "vertical": "top"
+              },
+              "name": "severity_badge",
+              "placement": {
+                "height": 26,
+                "right": 12,
+                "top": 8,
+                "width": 116
+              },
+              "type": "metric-value"
+            }
           ],
-          "fields": "",
-          "values": false
+          "name": "Element 1766686240000",
+          "placement": {
+            "height": 100,
+            "left": 0,
+            "top": 0,
+            "width": 100
+          },
+          "type": "frame"
         },
-        "showPercentChange": false,
-        "textMode": "value",
-        "wideLayout": true
+        "showUI": false,
+        "tooltip": {
+          "disableForOneClick": true
+        }
       },
       "targets": [
         {
@@ -1559,125 +2690,20 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Akamai\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Akamai\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"throughput\"})\n  |> keep(columns: [\"_time\", \"throughput\"])\n  |> yield(name: \"throughput\")",
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb-candor"
+          },
+          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Akamai\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> rename(columns: {_value: \"status\"})\n  |> keep(columns: [\"_time\", \"status\"])\n  |> yield(name: \"status\")",
+          "refId": "B"
         }
       ],
       "title": "Akamai",
-      "type": "stat",
-      "interval": "5s"
-    },
-    {
-      "datasource": {
-        "type": "influxdb",
-        "uid": "influxdb-candor"
-      },
-      "description": "Akamai severity status \u2014 \u2713 NORMAL (< 8 Gb/s), \u26a0 MAJOR (8\u2013<10 Gb/s), \u26a0 CRITICAL (\u2265 10 Gb/s)",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "thresholds"
-          },
-          "decimals": 0,
-          "displayName": "Status",
-          "mappings": [
-            {
-              "type": "range",
-              "options": {
-                "from": 10000000000,
-                "to": null,
-                "result": {
-                  "color": "semi-dark-red",
-                  "index": 0,
-                  "text": "\u26a0 CRITICAL"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": 8000000000,
-                "to": 9999999999.9999,
-                "result": {
-                  "color": "semi-dark-yellow",
-                  "index": 1,
-                  "text": "\u26a0 MAJOR"
-                }
-              }
-            },
-            {
-              "type": "range",
-              "options": {
-                "from": null,
-                "to": 7999999999.9999,
-                "result": {
-                  "color": "green",
-                  "index": 2,
-                  "text": "\u2713 NORMAL"
-                }
-              }
-            }
-          ],
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "semi-dark-yellow",
-                "value": 8000000000
-              },
-              {
-                "color": "semi-dark-red",
-                "value": 10000000000
-              }
-            ]
-          },
-          "unit": "none"
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 3,
-        "w": 3,
-        "x": 21,
-        "y": 6
-      },
-      "id": 109,
-      "options": {
-        "colorMode": "background",
-        "graphMode": "none",
-        "justifyMode": "center",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "text": {
-          "valueSize": 18
-        },
-        "textMode": "value",
-        "wideLayout": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "influxdb-candor"
-          },
-          "query": "from(bucket: \"cacti_metrics\")\n  |> range(start: -5m)\n  |> filter(fn: (r) => r._measurement == \"cacti_realtime\" and r._field == \"inbound\" and r.link == \"Akamai\")\n  |> group()\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> yield(name: \"inbound\")",
-          "refId": "A"
-        }
-      ],
-      "title": "Status",
-      "type": "stat",
-      "interval": "5s"
+      "type": "canvas"
     },
     {
       "collapsed": false,
@@ -1685,7 +2711,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 9
+        "y": 12
       },
       "id": 10,
       "panels": [],
@@ -1800,7 +2826,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 10
+        "y": 13
       },
       "id": 11,
       "options": {
@@ -1940,7 +2966,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 10
+        "y": 13
       },
       "id": 12,
       "options": {
@@ -2080,7 +3106,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 10
+        "y": 13
       },
       "id": 13,
       "options": {
@@ -2118,7 +3144,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 18
+        "y": 21
       },
       "id": 14,
       "panels": [],
@@ -2233,7 +3259,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 19
+        "y": 22
       },
       "id": 15,
       "options": {
@@ -2373,7 +3399,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 19
+        "y": 22
       },
       "id": 16,
       "options": {
@@ -2513,7 +3539,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 19
+        "y": 22
       },
       "id": 17,
       "options": {
@@ -2551,7 +3577,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 27
+        "y": 30
       },
       "id": 18,
       "panels": [],
@@ -2666,7 +3692,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 28
+        "y": 31
       },
       "id": 19,
       "options": {
@@ -2806,7 +3832,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 28
+        "y": 31
       },
       "id": 20,
       "options": {
@@ -2946,7 +3972,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 28
+        "y": 31
       },
       "id": 21,
       "options": {
@@ -3007,6 +4033,6 @@
   "timezone": "browser",
   "title": "Core Network",
   "uid": "candor-core-network",
-  "version": 11,
+  "version": 12,
   "weekStart": ""
 }
