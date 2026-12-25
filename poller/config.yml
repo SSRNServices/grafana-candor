@@ -1,4 +1,4 @@
-# Cacti auto-discovery filters, core switch targets, and optional manual overrides.
+# Cacti auto-discovery filters, priority 5s Core Network polling, and core switch targets.
 # Changes to this file are picked up automatically on the next poll cycle
 # without rebuilding the poller image (hot-reload).
 #
@@ -21,12 +21,91 @@ discovery_filters:
   # Re-check skipped idle ports every N seconds in case a port is brought up later (1800 = 30m).
   idle_recheck_seconds: 1800
 
-# Optional: Priority graph IDs to fast-poll at REALTIME_POLL_INTERVAL_SECONDS (default 5s).
-# Uses Cacti's Realtime plugin endpoint when available and falls back cleanly to graph_xport.php.
-# You can also set `realtime: true` on any device entry below.
-realtime_graph_ids: []
-  # - 23422  # ILL-TATA (GK-INTERNET-SW)
-  # - 33421  # Google-CDN (GK-MIX-PEERING)
+# Dedicated 5-second fast-poll loop for the 9 Core Network dashboard links.
+# Runs independently of the 60s 404-port auto-discovery sweep.
+priority_realtime_graphs:
+  interval_seconds: 5
+  graphs:
+    - local_graph_id: 23422
+      name: "100G PORT- 6 TATA-INTERNET (15 GB) (14.194.168.152/30) (2403:8600:2080::362/126)"
+      device: "GK-INTERNET-SW"
+      device_ip: "103.157.4.1"
+      port_name: "100G PORT- 6 TATA-INTERNET (15 GB) (14.194.168.152/30) (2403:8600:2080::362/126)"
+      site: "GK"
+      unit_multiplier: 1
+      rra_id: 0
+
+    - local_graph_id: 33414
+      name: "GK-MIX-PEERING-SW - Traffic - Vlanif2505 - Mumbai-DE-CIX"
+      device: "GK-MIX-PEERING"
+      device_ip: "10.1.2.122"
+      port_name: "SW - Traffic - Vlanif2505 - Mumbai-DE-CIX"
+      site: "GK"
+      unit_multiplier: 1
+      rra_id: 0
+
+    - local_graph_id: 33419
+      name: "100G PORT- 1 CONNECTED-TO-EXTREEM-PEERING ( 45.120.248.30/24)"
+      device: "GK-MIX-PEERING"
+      device_ip: "10.1.2.122"
+      port_name: "100G PORT- 1 CONNECTED-TO-EXTREEM-PEERING ( 45.120.248.30/24)"
+      site: "GK"
+      unit_multiplier: 1
+      rra_id: 0
+
+    - local_graph_id: 33421
+      name: "100G PORT- 3 CONNECTED-TO-CDN-GOOGLE-SWITCH PORT-"
+      device: "GK-MIX-PEERING"
+      device_ip: "10.1.2.122"
+      port_name: "100G PORT- 3 CONNECTED-TO-CDN-GOOGLE-SWITCH PORT"
+      site: "GK"
+      unit_multiplier: 1
+      rra_id: 0
+
+    - local_graph_id: 33420
+      name: "100GPORT-2 TRUNK FROM FROM GK MPLS-2( 10.15) 100GPORT-2 -VSB  ke google PNI traffic  ka port hai."
+      device: "GK-MIX-PEERING"
+      device_ip: "10.1.2.122"
+      port_name: "100GPORT-2 TRUNK FROM FROM GK MPLS-2( 10.15) 100GPORT-2 -VSB ke google PNI traffic ka port hai"
+      site: "GK"
+      unit_multiplier: 1
+      rra_id: 0
+
+    - local_graph_id: 19797
+      name: "100G PORT-6 GOOGLE PNI ( 72.14.219.216/30 ) & (2001:4860:1:1::21c4 )"
+      device: "SIFY-MIX-SW"
+      device_ip: "10.1.4.22"
+      port_name: "100G PORT-6 GOOGLE PNI ( 72.14.219.216/30 ) & (2001:4860:1:1::21c4 )"
+      site: "SIFY"
+      unit_multiplier: 1
+      rra_id: 0
+
+    - local_graph_id: 34065
+      name: "GK-MIX-PEERING-SW - Traffic - Eth-Trunk0 - VLAN-3002-Connected-NETFLIX"
+      device: "GK-MIX-PEERING"
+      device_ip: "10.1.2.122"
+      port_name: "SW - Traffic - Eth-Trunk0 - VLAN-3002-Connected-NETFLIX"
+      site: "GK"
+      unit_multiplier: 1
+      rra_id: 0
+
+    - local_graph_id: 34069
+      name: "GK-MIX-PEERING-SW - Traffic - Eth-Trunk4 - AMAZONE"
+      device: "GK-MIX-PEERING"
+      device_ip: "10.1.2.122"
+      port_name: "SW - Traffic - Eth-Trunk4 - AMAZONE"
+      site: "GK"
+      unit_multiplier: 1
+      rra_id: 0
+
+    - local_graph_id: 34073
+      name: "GK-MIX-PEERING-SW - Traffic - Eth-Trunk12 - AKAMAI-FROM-GK-MPLS-SW-2-X10-TO-X14-TO-100G3"
+      device: "GK-MIX-PEERING"
+      device_ip: "10.1.2.122"
+      port_name: "SW - Traffic - Eth-Trunk12 - AKAMAI-FROM-GK-MPLS-SW-2-X10-TO-X14-TO-100G3"
+      site: "GK"
+      unit_multiplier: 1
+      rra_id: 0
 
 devices:
   - name: "GK-H8-PEERING-SW"

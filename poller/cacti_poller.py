@@ -228,7 +228,7 @@ class Settings:
         except ZoneInfoNotFoundError as exc:
             raise ValueError(f"Invalid CACTI_TIMEZONE {tz_name!r}") from exc
 
-        poll_interval = int(os.getenv("POLL_INTERVAL_SECONDS", "15"))
+        poll_interval = int(os.getenv("POLL_INTERVAL_SECONDS", "60"))
         realtime_poll_interval = int(os.getenv("REALTIME_POLL_INTERVAL_SECONDS", "5"))
         discovery_interval = int(os.getenv("DISCOVERY_INTERVAL_SECONDS", "900"))
         discovery_tree_id = int(os.getenv("DISCOVERY_TREE_ID", "2"))
@@ -295,8 +295,53 @@ def _parse_filters(raw_filters: Any, base: DiscoveryFilters) -> DiscoveryFilters
     )
 
 
-def load_config(config_path: str) -> tuple[DiscoveryFilters, list[DeviceTarget], list[GraphTarget], set[int], str]:
-    """Load and validate filters, devices, manual graphs, and realtime_graph_ids from YAML."""
+def _parse_graph_entry(
+    entry: Any,
+    idx: int,
+    section: str,
+    config_path: str,
+    global_filters: DiscoveryFilters,
+    realtime_graph_ids: set[int],
+    default_realtime: bool = False,
+) -> GraphTarget:
+    if not isinstance(entry, dict):
+        raise ValueError(f"{config_path}: {section}[{idx}] must be a mapping")
+    if "local_graph_id" not in entry or "name" not in entry:
+        raise ValueError(f"{config_path}: {section}[{idx}] requires 'local_graph_id' and 'name'")
+    graph_id = int(entry["local_graph_id"])
+    if graph_id <= 0:
+        raise ValueError(f"{config_path}: {section}[{idx}].local_graph_id must be positive")
+    name = str(entry["name"]).strip()
+    if not name:
+        raise ValueError(f"{config_path}: {section}[{idx}].name cannot be empty")
+    site = str(entry.get("site", "default")).strip() or "default"
+    unit_multiplier = float(entry.get("unit_multiplier", 1.0 if default_realtime else 8.0))
+    rra_id = int(entry.get("rra_id", 0))
+    device = str(entry["device"]).strip() if entry.get("device") else None
+    device_ip = str(entry["device_ip"]).strip() if entry.get("device_ip") else None
+    port_name = str(entry["port_name"]).strip() if entry.get("port_name") else None
+    realtime = default_realtime or bool(entry.get("realtime", False)) or (graph_id in realtime_graph_ids)
+    g_filters = _parse_filters(entry, global_filters)
+    return GraphTarget(
+        local_graph_id=graph_id,
+        name=name,
+        site=site,
+        unit_multiplier=unit_multiplier,
+        rra_id=rra_id,
+        device=device,
+        device_ip=device_ip,
+        port_name=port_name,
+        realtime=realtime,
+        skip_idle_ports=False if default_realtime else g_filters.skip_idle_ports,
+        min_active_bps=g_filters.min_active_bps,
+        idle_recheck_seconds=g_filters.idle_recheck_seconds,
+    )
+
+
+def load_config(
+    config_path: str,
+) -> tuple[DiscoveryFilters, list[DeviceTarget], list[GraphTarget], list[GraphTarget], int | None, set[int], str]:
+    """Load filters, devices, manual graphs, and priority_realtime_graphs from YAML."""
     with open(config_path, "rb") as fh:
         raw_bytes = fh.read()
     digest = hashlib.sha256(raw_bytes).hexdigest()
@@ -313,6 +358,43 @@ def load_config(config_path: str) -> tuple[DiscoveryFilters, list[DeviceTarget],
         if gid <= 0:
             raise ValueError(f"{config_path}: realtime_graph_ids[{idx}] must be positive")
         realtime_graph_ids.add(gid)
+
+    priority_graphs: list[GraphTarget] = []
+    priority_interval_s: int | None = None
+    raw_priority = data.get("priority_realtime_graphs")
+    if isinstance(raw_priority, dict):
+        if raw_priority.get("interval_seconds") is not None:
+            priority_interval_s = int(raw_priority["interval_seconds"])
+            if priority_interval_s < 2:
+                raise ValueError(f"{config_path}: priority_realtime_graphs.interval_seconds must be >= 2")
+        raw_pg_list = raw_priority.get("graphs") or []
+        if not isinstance(raw_pg_list, list):
+            raise ValueError(f"{config_path}: priority_realtime_graphs.graphs must be a list")
+        for idx, entry in enumerate(raw_pg_list):
+            priority_graphs.append(
+                _parse_graph_entry(
+                    entry,
+                    idx,
+                    "priority_realtime_graphs.graphs",
+                    config_path,
+                    global_filters,
+                    realtime_graph_ids,
+                    default_realtime=True,
+                )
+            )
+    elif isinstance(raw_priority, list):
+        for idx, entry in enumerate(raw_priority):
+            priority_graphs.append(
+                _parse_graph_entry(
+                    entry,
+                    idx,
+                    "priority_realtime_graphs",
+                    config_path,
+                    global_filters,
+                    realtime_graph_ids,
+                    default_realtime=True,
+                )
+            )
 
     devices: list[DeviceTarget] = []
     raw_devices = data.get("devices") or []
@@ -352,42 +434,19 @@ def load_config(config_path: str) -> tuple[DiscoveryFilters, list[DeviceTarget],
     if not isinstance(raw_graphs, list):
         raise ValueError(f"{config_path}: expected 'graphs' to be a list")
     for idx, entry in enumerate(raw_graphs):
-        if not isinstance(entry, dict):
-            raise ValueError(f"{config_path}: graphs[{idx}] must be a mapping")
-        if "local_graph_id" not in entry or "name" not in entry:
-            raise ValueError(f"{config_path}: graphs[{idx}] requires 'local_graph_id' and 'name'")
-        graph_id = int(entry["local_graph_id"])
-        if graph_id <= 0:
-            raise ValueError(f"{config_path}: graphs[{idx}].local_graph_id must be positive")
-        name = str(entry["name"]).strip()
-        if not name:
-            raise ValueError(f"{config_path}: graphs[{idx}].name cannot be empty")
-        site = str(entry.get("site", "default")).strip() or "default"
-        unit_multiplier = float(entry.get("unit_multiplier", 8.0))
-        rra_id = int(entry.get("rra_id", 0))
-        device = str(entry["device"]).strip() if entry.get("device") else None
-        device_ip = str(entry["device_ip"]).strip() if entry.get("device_ip") else None
-        port_name = str(entry["port_name"]).strip() if entry.get("port_name") else None
-        realtime = bool(entry.get("realtime", False)) or (graph_id in realtime_graph_ids)
-        g_filters = _parse_filters(entry, global_filters)
         graphs.append(
-            GraphTarget(
-                local_graph_id=graph_id,
-                name=name,
-                site=site,
-                unit_multiplier=unit_multiplier,
-                rra_id=rra_id,
-                device=device,
-                device_ip=device_ip,
-                port_name=port_name,
-                realtime=realtime,
-                skip_idle_ports=g_filters.skip_idle_ports,
-                min_active_bps=g_filters.min_active_bps,
-                idle_recheck_seconds=g_filters.idle_recheck_seconds,
+            _parse_graph_entry(
+                entry,
+                idx,
+                "graphs",
+                config_path,
+                global_filters,
+                realtime_graph_ids,
+                default_realtime=False,
             )
         )
 
-    return global_filters, devices, graphs, realtime_graph_ids, digest
+    return global_filters, devices, graphs, priority_graphs, priority_interval_s, realtime_graph_ids, digest
 
 
 def clean_port_name(
@@ -943,10 +1002,13 @@ class CactiClient:
         raise SessionExpiredError(f"Failed to fetch CSV for graph_id={target.local_graph_id}")
 
     def fetch_realtime_graph_csv(self, target: GraphTarget, graph_start: int, graph_end: int) -> str:
-        """Attempt Cacti Realtime plugin export, falling back cleanly to graph_xport.php."""
+        """Attempt Cacti Realtime plugin ajaxrt/export, falling back cleanly to graph_xport.php."""
         self.ensure_authenticated()
         rt_candidates = (
-            (f"{self.base_url}/plugins/realtime/graph_popup_rt.php", {"local_graph_id": target.local_graph_id}),
+            (
+                f"{self.base_url}/plugins/realtime/graph_popup_rt.php",
+                {"action": "ajaxrt", "local_graph_id": target.local_graph_id},
+            ),
             (
                 f"{self.base_url}/plugins/realtime/poller_rt.php",
                 {"graph": target.local_graph_id, "step": 5, "action": "xport"},
@@ -1042,10 +1104,20 @@ def main() -> int:
     signal.signal(signal.SIGTERM, _handle_signal)
 
     try:
-        global_filters, devices, manual_graphs, realtime_graph_ids, config_digest = load_config(settings.config_path)
+        (
+            global_filters,
+            devices,
+            manual_graphs,
+            priority_graphs,
+            priority_interval_s,
+            realtime_graph_ids,
+            config_digest,
+        ) = load_config(settings.config_path)
     except Exception as exc:
         logger.error("Failed to load config", extra={"fields": {"path": settings.config_path, "error": str(exc)}})
         return 1
+
+    rt_interval_s = priority_interval_s if priority_interval_s is not None else settings.realtime_poll_interval_seconds
 
     logger.info(
         "Starting Cacti-to-InfluxDB poller",
@@ -1056,7 +1128,8 @@ def main() -> int:
                 "org": settings.influx_org,
                 "bucket": settings.influx_bucket,
                 "poll_interval_s": settings.poll_interval_seconds,
-                "realtime_poll_interval_s": settings.realtime_poll_interval_seconds,
+                "realtime_poll_interval_s": rt_interval_s,
+                "priority_realtime_graphs": len(priority_graphs),
                 "discovery_interval_s": settings.discovery_interval_seconds,
                 "poll_workers": settings.poll_workers,
                 "lookback_s": settings.lookback_seconds,
@@ -1085,7 +1158,8 @@ def main() -> int:
     backfilled_graph_ids: set[int] = set()
     idle_ports: dict[int, float] = {}
     rt_targets_lock = threading.Lock()
-    rt_targets: list[GraphTarget] = []
+    rt_targets: list[GraphTarget] = list(priority_graphs)
+    rt_interval_holder = [rt_interval_s]
     rt_warned_fallback: set[int] = set()
 
     def _poll_one(target: GraphTarget, graph_start: int, graph_end: int) -> tuple[GraphTarget, list[Point], float]:
@@ -1099,35 +1173,51 @@ def main() -> int:
         )
         return target, points, peak_bps
 
+    def _poll_rt_one(target: GraphTarget, graph_start: int, graph_end: int) -> list[Point]:
+        csv_text = cacti.fetch_realtime_graph_csv(target, graph_start, graph_end)
+        # Keep recent 10m window so latest non-NaN RRD bucket is never dropped between flushes
+        cutoff = datetime.fromtimestamp(graph_end, tz=timezone.utc) - timedelta(seconds=600)
+        _meta, pts, _peak = parse_cacti_csv(
+            csv_text, target, settings.cacti_timezone, min_timestamp=cutoff
+        )
+        return pts
+
     def _realtime_loop() -> None:
-        """Background fast-poller (default 5s) for priority realtime_graph_ids / realtime devices."""
+        """Fixed-rate 5s fast-poller for priority Core Network links (runs independently of 404-port sweep)."""
+        next_tick = time.monotonic()
+        cycles = 0
+        points_acc = 0
+        errors_acc = 0
+        last_summary_at = time.monotonic()
+
         while not stop_event.is_set():
-            rt_start = time.monotonic()
+            cycle_start = time.monotonic()
             with rt_targets_lock:
                 snapshot = list(rt_targets)
+                interval_s = rt_interval_holder[0]
+
             if snapshot:
                 graph_end = int(time.time())
-                graph_start = graph_end - settings.lookback_seconds
+                graph_start = graph_end - 120
                 rt_points: list[Point] = []
-                for target in snapshot:
-                    if stop_event.is_set():
-                        break
-                    try:
-                        csv_text = cacti.fetch_realtime_graph_csv(target, graph_start, graph_end)
-                        cutoff = datetime.fromtimestamp(graph_end, tz=timezone.utc) - timedelta(
-                            seconds=max(settings.lookback_seconds, 600)
-                        )
-                        _meta, pts, _peak = parse_cacti_csv(
-                            csv_text, target, settings.cacti_timezone, min_timestamp=cutoff
-                        )
-                        rt_points.extend(pts)
-                    except Exception as exc:
-                        if target.local_graph_id not in rt_warned_fallback:
-                            rt_warned_fallback.add(target.local_graph_id)
-                            logger.warning(
-                                "Realtime fast-poll error; will keep retrying",
-                                extra={"fields": {"graph_id": target.local_graph_id, "error": str(exc)}},
-                            )
+                workers = max(1, min(len(snapshot), 9))
+                with ThreadPoolExecutor(max_workers=workers) as rt_exec:
+                    futures = {rt_exec.submit(_poll_rt_one, t, graph_start, graph_end): t for t in snapshot}
+                    for fut in as_completed(futures):
+                        if stop_event.is_set():
+                            break
+                        target = futures[fut]
+                        try:
+                            rt_points.extend(fut.result())
+                        except Exception as exc:
+                            errors_acc += 1
+                            if target.local_graph_id not in rt_warned_fallback:
+                                rt_warned_fallback.add(target.local_graph_id)
+                                logger.warning(
+                                    "Priority realtime poll error; retrying on next tick",
+                                    extra={"fields": {"graph_id": target.local_graph_id, "error": str(exc)}},
+                                )
+
                 if rt_points and not stop_event.is_set():
                     try:
                         write_points_with_retry(
@@ -1138,15 +1228,40 @@ def main() -> int:
                             logger,
                             stop_event,
                         )
+                        points_acc += len(rt_points)
                     except Exception as exc:
+                        errors_acc += 1
                         logger.warning(
-                            "Realtime InfluxDB write error",
+                            "Priority realtime InfluxDB write error",
                             extra={"fields": {"points": len(rt_points), "error": str(exc)}},
                         )
-            elapsed_rt = time.monotonic() - rt_start
-            stop_event.wait(max(0.0, settings.realtime_poll_interval_seconds - elapsed_rt))
 
-    rt_thread = threading.Thread(target=_realtime_loop, name="realtime-poller", daemon=True)
+                cycles += 1
+                now_after = time.monotonic()
+                if cycles == 1 or (now_after - last_summary_at) >= 60.0:
+                    logger.info(
+                        "Priority realtime loop heartbeat",
+                        extra={
+                            "fields": {
+                                "graphs": len(snapshot),
+                                "interval_s": interval_s,
+                                "cycles": cycles,
+                                "points_written": points_acc,
+                                "errors": errors_acc,
+                                "last_duration_s": f"{now_after - cycle_start:.2f}",
+                            }
+                        },
+                    )
+                    cycles = 0
+                    points_acc = 0
+                    errors_acc = 0
+                    last_summary_at = now_after
+
+            # Fixed-rate ticker: compensate for request duration without burst catch-up
+            next_tick = max(next_tick + interval_s, time.monotonic())
+            stop_event.wait(max(0.0, next_tick - time.monotonic()))
+
+    rt_thread = threading.Thread(target=_realtime_loop, name="priority-realtime-poller", daemon=True)
     rt_thread.start()
 
     try:
@@ -1156,12 +1271,28 @@ def main() -> int:
 
             # Hot-reload config.yml if edited on disk
             try:
-                new_filters, new_devices, new_manual, new_rt_ids, new_digest = load_config(settings.config_path)
+                (
+                    new_filters,
+                    new_devices,
+                    new_manual,
+                    new_priority,
+                    new_priority_interval,
+                    new_rt_ids,
+                    new_digest,
+                ) = load_config(settings.config_path)
                 if new_digest != config_digest:
                     global_filters = new_filters
                     devices = new_devices
                     manual_graphs = new_manual
+                    priority_graphs = new_priority
                     realtime_graph_ids = new_rt_ids
+                    rt_interval_s = (
+                        new_priority_interval
+                        if new_priority_interval is not None
+                        else settings.realtime_poll_interval_seconds
+                    )
+                    with rt_targets_lock:
+                        rt_interval_holder[0] = rt_interval_s
                     config_digest = new_digest
                     force_discovery = True
                     idle_ports.clear()
@@ -1173,6 +1304,8 @@ def main() -> int:
                                 "path": settings.config_path,
                                 "devices": len([d for d in devices if d.enabled]),
                                 "manual_graphs": len(manual_graphs),
+                                "priority_realtime_graphs": len(priority_graphs),
+                                "realtime_poll_interval_s": rt_interval_s,
                                 "realtime_graph_ids": len(realtime_graph_ids),
                                 "skip_idle_ports": global_filters.skip_idle_ports,
                                 "min_active_bps": global_filters.min_active_bps,
@@ -1210,10 +1343,13 @@ def main() -> int:
                     logger.error("Auto-discovery failed; retaining cached ports", extra={"fields": {"error": str(exc)}})
 
             targets = merge_targets(discovered_graphs, manual_graphs)
+            # Combine explicit priority_realtime_graphs with any discovered/manual realtime targets
+            rt_map: dict[int, GraphTarget] = {t.local_graph_id: t for t in priority_graphs}
+            for t in targets:
+                if (t.realtime or (t.local_graph_id in realtime_graph_ids)) and t.local_graph_id not in rt_map:
+                    rt_map[t.local_graph_id] = t
             with rt_targets_lock:
-                rt_targets = [
-                    t for t in targets if t.realtime or (t.local_graph_id in realtime_graph_ids)
-                ]
+                rt_targets = list(rt_map.values())
             if not targets:
                 logger.warning("No targets configured or discovered; sleeping")
                 stop_event.wait(settings.poll_interval_seconds)
@@ -1305,6 +1441,7 @@ def main() -> int:
             stop_event.wait(sleep_for)
     finally:
         logger.info("Closing InfluxDB client and Cacti HTTP session")
+        rt_thread.join(timeout=3.0)
         try:
             influx.close()
         finally:

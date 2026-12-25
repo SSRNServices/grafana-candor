@@ -80,13 +80,13 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -15m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-INTERNET-SW\" and r.port_name =~ /100G PORT-\\s*6 TATA-INTERNET/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -2m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-INTERNET-SW\" and r.port_name =~ /100G PORT-\\s*6 TATA-INTERNET/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
       "title": "ILL-TATA",
       "type": "stat",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -145,13 +145,13 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -15m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Vlanif2505.*Mumbai-DE-CIX/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -2m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Vlanif2505.*Mumbai-DE-CIX/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
       "title": "DE-CIX",
       "type": "stat",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -210,13 +210,13 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -15m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /100G PORT-\\s*1 CONNECTED-TO-EXTREEM-PEERING/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -2m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /100G PORT-\\s*1 CONNECTED-TO-EXTREEM-PEERING/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
       "title": "Extreem Peering",
       "type": "stat",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -275,13 +275,13 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -15m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /100G PORT-\\s*3 CONNECTED-TO-CDN-GOOGLE-SWITCH/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -2m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /100G PORT-\\s*3 CONNECTED-TO-CDN-GOOGLE-SWITCH/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
       "title": "Google CDN",
       "type": "stat",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -340,13 +340,13 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -15m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /(?i)100GPORT-2.*google PNI traffic/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -2m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /(?i)100GPORT-2.*google PNI traffic/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
       "title": "Google PNI \u2014 GK-MIX",
       "type": "stat",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -405,13 +405,13 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -15m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"SIFY-MIX-SW\" and r.port_name =~ /100G PORT-\\s*6 GOOGLE PNI.*72\\.14\\.219\\.216/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -2m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"SIFY-MIX-SW\" and r.port_name =~ /100G PORT-\\s*6 GOOGLE PNI.*72\\.14\\.219\\.216/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
       "title": "Google PNI \u2014 SIFY-MIX",
       "type": "stat",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -470,13 +470,13 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -15m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Eth-Trunk0.*VLAN-3002-Connected-NETFLIX/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -2m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Eth-Trunk0.*VLAN-3002-Connected-NETFLIX/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
       "title": "Netflix",
       "type": "stat",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -535,13 +535,13 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -15m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Eth-Trunk4.*AMAZONE/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -2m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Eth-Trunk4.*AMAZONE/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
       "title": "Amazon",
       "type": "stat",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -600,13 +600,13 @@
             "type": "influxdb",
             "uid": "influxdb-candor"
           },
-          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -15m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Eth-Trunk12.*AKAMAI-FROM-GK-MPLS-SW-2/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
+          "query": "from(bucket: v.defaultBucket)\n  |> range(start: -2m)\n  |> filter(fn: (r) => r._measurement == \"cacti_graph\")\n  |> filter(fn: (r) => r.device == \"GK-MIX-PEERING\" and r.port_name =~ /Eth-Trunk12.*AKAMAI-FROM-GK-MPLS-SW-2/)\n  |> filter(fn: (r) => r._field == \"inbound\")\n  |> last()\n  |> yield(name: \"inbound\")",
           "refId": "A"
         }
       ],
       "title": "Akamai",
       "type": "stat",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "collapsed": false,
@@ -752,7 +752,7 @@
       ],
       "title": "ILL-TATA \u2014 GK-INTERNET-SW",
       "type": "timeseries",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -885,7 +885,7 @@
       ],
       "title": "DE-CIX \u2014 GK-MIX-PEERING",
       "type": "timeseries",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -1018,7 +1018,7 @@
       ],
       "title": "Extreem Peering \u2014 GK-MIX-PEERING",
       "type": "timeseries",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "collapsed": false,
@@ -1164,7 +1164,7 @@
       ],
       "title": "Google CDN \u2014 GK-MIX-PEERING",
       "type": "timeseries",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -1297,7 +1297,7 @@
       ],
       "title": "Google PNI \u2014 GK-MIX-PEERING",
       "type": "timeseries",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -1430,7 +1430,7 @@
       ],
       "title": "Google PNI \u2014 SIFY-MIX-SW",
       "type": "timeseries",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "collapsed": false,
@@ -1576,7 +1576,7 @@
       ],
       "title": "Netflix \u2014 GK-MIX-PEERING",
       "type": "timeseries",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -1709,7 +1709,7 @@
       ],
       "title": "Amazon \u2014 GK-MIX-PEERING",
       "type": "timeseries",
-      "interval": "15s"
+      "interval": "5s"
     },
     {
       "datasource": {
@@ -1842,10 +1842,10 @@
       ],
       "title": "Akamai \u2014 GK-MIX-PEERING",
       "type": "timeseries",
-      "interval": "15s"
+      "interval": "5s"
     }
   ],
-  "refresh": "10s",
+  "refresh": "5s",
   "schemaVersion": 39,
   "tags": [
     "cacti",
@@ -1873,6 +1873,6 @@
   "timezone": "browser",
   "title": "Core Network",
   "uid": "candor-core-network",
-  "version": 4,
+  "version": 5,
   "weekStart": ""
 }
